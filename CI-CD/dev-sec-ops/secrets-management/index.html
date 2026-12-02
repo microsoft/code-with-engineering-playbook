@@ -6622,7 +6622,7 @@ dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="n
 <span class="w">    </span><span class="p">.</span><span class="n">AddUserSecrets</span><span class="o">&lt;</span><span class="n">Startup</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">externalServiceApiKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">configuration</span><span class="p">[</span><span class="s">&quot;ExternalServiceApiKey&quot;</span><span class="p">];</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">externalServiceApiKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">configuration</span><span class="p">[</span><span class="s">"ExternalServiceApiKey"</span><span class="p">];</span>
 </code></pre></div>
 <h5 id="deployment-considerations">Deployment Considerations</h5>
 <p>When deploying your application to production, it's essential to ensure that your secrets are securely managed. Here are some deployment-related implications:</p>
@@ -6637,13 +6637,13 @@ dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="n
 </ul>
 <h4 id="net-framework-solution">.NET Framework Solution</h4>
 <p>Use the <a href="https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/appsettings/appsettings-element-for-configuration"><code>file</code></a> attribute of the appSettings element to load secrets from a local file.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
 <span class="nt">&lt;configuration&gt;</span>
-<span class="w">  </span><span class="nt">&lt;appSettings</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;..\..\secrets.config&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;appSettings</span><span class="w"> </span><span class="na">file=</span><span class="s">"..\..\secrets.config"</span><span class="nt">&gt;</span>
 <span class="w">  </span>…
 <span class="w">  </span><span class="nt">&lt;/appSettings&gt;</span>
 <span class="w">  </span><span class="nt">&lt;startup&gt;</span>
-<span class="w">      </span><span class="nt">&lt;supportedRuntime</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;v4.0&quot;</span><span class="w"> </span><span class="na">sku=</span><span class="s">&quot;.NETFramework,Version=v4.6.1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;supportedRuntime</span><span class="w"> </span><span class="na">version=</span><span class="s">"v4.0"</span><span class="w"> </span><span class="na">sku=</span><span class="s">".NETFramework,Version=v4.6.1"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/startup&gt;</span>
 <span class="w">  </span>…
 <span class="nt">&lt;/configuration&gt;</span>
@@ -6651,7 +6651,7 @@ dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="n
 <p>Access secrets:</p>
 <div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">mySecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">ConfigurationManager</span><span class="p">.</span><span class="n">AppSettings</span><span class="p">[</span><span class="s">&quot;mySecret&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">mySecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">ConfigurationManager</span><span class="p">.</span><span class="n">AppSettings</span><span class="p">[</span><span class="s">"mySecret"</span><span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>When running in Azure, ConfigurationManager will load these settings from the process environment. We don't need to upload secrets files to the server or change any code.</p>
@@ -6661,8 +6661,8 @@ dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="n
 <span class="nv">MY_SECRET</span><span class="o">=</span>mySecret
 </code></pre></div>
 <p>Use the <a href="https://www.npmjs.com/package/dotenv">dotenv</a> package to load and access environment variables</p>
-<div class="highlight"><pre><span></span><code>require(&#39;dotenv&#39;).config()
-let mySecret = process.env(&quot;MY_SECRET&quot;)
+<div class="highlight"><pre><span></span><code>require('dotenv').config()
+let mySecret = process.env("MY_SECRET")
 </code></pre></div>
 <h3 id="python">Python</h3>
 <p>Store secrets in environment variables or in a <code>.env</code> file</p>
@@ -6675,7 +6675,7 @@ let mySecret = process.env(&quot;MY_SECRET&quot;)
 
 
 <span class="n">load_dotenv</span><span class="p">()</span>
-<span class="n">my_secret</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">&#39;MY_SECRET&#39;</span><span class="p">)</span>
+<span class="n">my_secret</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">'MY_SECRET'</span><span class="p">)</span>
 </code></pre></div>
 <p>Another good library for reading environment variables is <code>environs</code></p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">environs</span><span class="w"> </span><span class="kn">import</span> <span class="n">Env</span>
@@ -6683,7 +6683,7 @@ let mySecret = process.env(&quot;MY_SECRET&quot;)
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">Env</span><span class="p">()</span>
 <span class="n">env</span><span class="o">.</span><span class="n">read_env</span><span class="p">()</span>
-<span class="n">my_secret</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;MY_SECRET&quot;</span><span class="p">]</span>
+<span class="n">my_secret</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MY_SECRET"</span><span class="p">]</span>
 </code></pre></div>
 <h3 id="databricks">Databricks</h3>
 <p>Databricks has the option of using dbutils as a secure way to retrieve credentials and not reveal them within the notebooks running on Databricks</p>

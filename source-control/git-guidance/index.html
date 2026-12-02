@@ -6645,10 +6645,10 @@ repo<span class="w"> </span><span class="m">4</span>:<span class="w"> </span>A<s
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="o">[</span>YOUR<span class="w"> </span>E-MAIL<span class="w"> </span>ADDRESS<span class="o">]</span>
 
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>merge.tool<span class="w"> </span>vscode
-git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>mergetool.vscode.cmd<span class="w"> </span><span class="s2">&quot;code --wait </span><span class="nv">$MERGED</span><span class="s2">&quot;</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>mergetool.vscode.cmd<span class="w"> </span><span class="s2">"code --wait </span><span class="nv">$MERGED</span><span class="s2">"</span>
 
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>diff.tool<span class="w"> </span>vscode
-git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>difftool.vscode.cmd<span class="w"> </span><span class="s2">&quot;code --wait --diff </span><span class="nv">$LOCAL</span><span class="s2"> </span><span class="nv">$REMOTE</span><span class="s2">&quot;</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>difftool.vscode.cmd<span class="w"> </span><span class="s2">"code --wait --diff </span><span class="nv">$LOCAL</span><span class="s2"> </span><span class="nv">$REMOTE</span><span class="s2">"</span>
 </code></pre></div>
 <h2 id="basic-workflow">Basic Workflow</h2>
 <p>A basic Git workflow is as follows; you can find more information on the specific steps below.</p>
@@ -6662,13 +6662,13 @@ git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </
 
 <span class="c1"># add and commit the files</span>
 git<span class="w"> </span>add<span class="w"> </span>&lt;file&gt;
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;add basic instructions&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"add basic instructions"</span>
 
 <span class="c1"># edit some files</span>
 
 <span class="c1"># add and commit the files</span>
 git<span class="w"> </span>add<span class="w"> </span>&lt;file&gt;
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;add more advanced instructions&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"add more advanced instructions"</span>
 
 <span class="c1"># check your changes</span>
 git<span class="w"> </span>status
@@ -6697,8 +6697,8 @@ git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </
 <div class="highlight"><pre><span></span><code>&gt;<span class="w"> </span>git<span class="w"> </span>status
 On<span class="w"> </span>branch<span class="w"> </span>feature/271-basic-commit-info
 Changes<span class="w"> </span>not<span class="w"> </span>staged<span class="w"> </span><span class="k">for</span><span class="w"> </span>commit:
-<span class="w">  </span><span class="o">(</span>use<span class="w"> </span><span class="s2">&quot;git add &lt;file&gt;...&quot;</span><span class="w"> </span>to<span class="w"> </span>update<span class="w"> </span>what<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>committed<span class="o">)</span>
-<span class="w">  </span><span class="o">(</span>use<span class="w"> </span><span class="s2">&quot;git restore &lt;file&gt;...&quot;</span><span class="w"> </span>to<span class="w"> </span>discard<span class="w"> </span>changes<span class="w"> </span><span class="k">in</span><span class="w"> </span>working<span class="w"> </span>directory<span class="o">)</span>
+<span class="w">  </span><span class="o">(</span>use<span class="w"> </span><span class="s2">"git add &lt;file&gt;..."</span><span class="w"> </span>to<span class="w"> </span>update<span class="w"> </span>what<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>committed<span class="o">)</span>
+<span class="w">  </span><span class="o">(</span>use<span class="w"> </span><span class="s2">"git restore &lt;file&gt;..."</span><span class="w"> </span>to<span class="w"> </span>discard<span class="w"> </span>changes<span class="w"> </span><span class="k">in</span><span class="w"> </span>working<span class="w"> </span>directory<span class="o">)</span>
 <span class="w">        </span>modified:<span class="w">   </span>source-control/git-guidance/README.md
 </code></pre></div>
 </li>
@@ -6712,7 +6712,7 @@ Changes<span class="w"> </span>not<span class="w"> </span>staged<span class="w">
 </li>
 <li>
 <p>Commit the changes to your local branch with a descriptive <a href="#commit-best-practices">commit message</a></p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;add basic git instructions&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"add basic git instructions"</span>
 </code></pre></div>
 </li>
 </ol>
@@ -6754,7 +6754,7 @@ git<span class="w"> </span>status
 ancestor, or cleanly resolved because only one side changed.
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; yours:sample.txt
 Conflict resolution is hard;
-let&#39;s go shopping.
+let's go shopping.
 =======
 Git makes conflict resolution easy.
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; theirs:sample.txt
@@ -6800,7 +6800,7 @@ git<span class="w"> </span>stash<span class="w"> </span>pop
 </li>
 </ul>
 <p>You can specify the default git editor, which allows you to write your commit messages using your favorite editor. The following command makes Visual Studio Code your default git editor:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">&quot;code --wait&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">"code --wait"</span>
 </code></pre></div>
 <h3 id="commit-message-structure">Commit Message Structure</h3>
 <p>The essential parts of a commit message are:</p>

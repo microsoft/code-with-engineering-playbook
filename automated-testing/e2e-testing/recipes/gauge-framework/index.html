@@ -6721,9 +6721,9 @@
 <div class="highlight"><pre><span></span><code>from<span class="w"> </span>getgauge.python<span class="w"> </span>import<span class="w"> </span>step
 import<span class="w"> </span>os
 from<span class="w"> </span>step_impl.utils.driver<span class="w"> </span>import<span class="w"> </span>Driver
-@step<span class="o">(</span><span class="s2">&quot;Goto Azure blob&quot;</span><span class="o">)</span>
+@step<span class="o">(</span><span class="s2">"Goto Azure blob"</span><span class="o">)</span>
 def<span class="w"> </span>gotoAzureStorage<span class="o">()</span>:
-<span class="w">  </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>os.getenv<span class="o">(</span><span class="s1">&#39;STORAGE_ENDPOINT&#39;</span><span class="o">)</span>
+<span class="w">  </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>os.getenv<span class="o">(</span><span class="s1">'STORAGE_ENDPOINT'</span><span class="o">)</span>
 <span class="w">  </span>Driver.driver.get<span class="o">(</span>URL<span class="o">)</span>
 </code></pre></div>
 <p>The Gauge runner reads and runs steps and its implementation for every scenario in the specification and generates a report of passing or failing scenarios.</p>
@@ -6742,44 +6742,44 @@ Scenarios:<span class="w">    </span><span class="m">1</span><span class="w"> </
 
 <span class="c1">## Look for file</span>
 *<span class="w"> </span>Goto<span class="w"> </span>Azure<span class="w"> </span>blob
-*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_data.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_data.csv"</span>
 </code></pre></div>
 <p>The implementation can now use “store_data.csv” as follows</p>
 <div class="highlight"><pre><span></span><code>from<span class="w"> </span>getgauge.python<span class="w"> </span>import<span class="w"> </span>step
 import<span class="w"> </span>os
-@step<span class="o">(</span><span class="s2">&quot;Search for &lt;query&gt;&quot;</span><span class="o">)</span>
+@step<span class="o">(</span><span class="s2">"Search for &lt;query&gt;"</span><span class="o">)</span>
 def<span class="w"> </span>searchForQuery<span class="o">(</span>query<span class="o">)</span>:
 <span class="w">  </span>write<span class="o">(</span>query<span class="o">)</span>
-<span class="w">  </span>press<span class="o">(</span><span class="s2">&quot;Enter&quot;</span><span class="o">)</span>
+<span class="w">  </span>press<span class="o">(</span><span class="s2">"Enter"</span><span class="o">)</span>
 
-step<span class="o">(</span><span class="s2">&quot;Search for &lt;query&gt;&quot;</span>,<span class="w"> </span><span class="o">(</span>query<span class="o">)</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span><span class="o">{</span>
+step<span class="o">(</span><span class="s2">"Search for &lt;query&gt;"</span>,<span class="w"> </span><span class="o">(</span>query<span class="o">)</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span><span class="o">{</span>
 <span class="w">  </span>write<span class="o">(</span>query<span class="o">)</span><span class="p">;</span>
-<span class="w">  </span>press<span class="o">(</span><span class="s2">&quot;Enter&quot;</span><span class="o">)</span><span class="p">;</span>
+<span class="w">  </span>press<span class="o">(</span><span class="s2">"Enter"</span><span class="o">)</span><span class="p">;</span>
 </code></pre></div>
 <p>You can then re-use this step within or across scenarios with different parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Search for the data blob</span>
 
 <span class="c1">## Look for Store data #1</span>
 *<span class="w"> </span>Goto<span class="w"> </span>Azure<span class="w"> </span>blob
-*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_1.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_1.csv"</span>
 
 <span class="c1">## Look for Store data #2</span>
 *<span class="w"> </span>Goto<span class="w"> </span>Azure<span class="w"> </span>blob
-*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_2.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_2.csv"</span>
 </code></pre></div>
 <p>Or combine more than one step into <strong>concepts</strong></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Search Azure Storage for &lt;query&gt;</span>
 *<span class="w"> </span>Goto<span class="w"> </span>Azure<span class="w"> </span>blob
-*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_1.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_1.csv"</span>
 </code></pre></div>
 <p>The concept, Search Azure Storage for <code>&lt;query&gt;</code> can be used like a step in a specification</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Search for the data blob</span>
 
 <span class="c1">## Look for Store data #1</span>
-*<span class="w"> </span>Search<span class="w"> </span>Azure<span class="w"> </span>Storage<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_1.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span>Azure<span class="w"> </span>Storage<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_1.csv"</span>
 
 <span class="c1">## Look for Store data #2</span>
-*<span class="w"> </span>Search<span class="w"> </span>Azure<span class="w"> </span>Storage<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">&quot;store_2.csv&quot;</span>
+*<span class="w"> </span>Search<span class="w"> </span>Azure<span class="w"> </span>Storage<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"store_2.csv"</span>
 </code></pre></div>
 <h2 id="data-driven-testing">Data-Driven Testing</h2>
 <p>Gauge also supports data driven testing using Markdown tables as well as external csv files for example</p>

@@ -6548,7 +6548,7 @@ and sorting parameters for better analysis experience.</p>
 <span class="n">profiler</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>
 
 <span class="c1"># Write profiler results to an html file</span>
-<span class="n">profiler</span><span class="o">.</span><span class="n">dump_stats</span><span class="p">(</span><span class="s2">&quot;profiler_results.prof&quot;</span><span class="p">)</span>
+<span class="n">profiler</span><span class="o">.</span><span class="n">dump_stats</span><span class="p">(</span><span class="s2">"profiler_results.prof"</span><span class="p">)</span>
 </code></pre></div>
 <p>You can also run <em>cProfile</em> outside of the Python script using the following command:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>cProfile<span class="w"> </span><span class="o">[</span>-o<span class="w"> </span>output_file<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="w"> </span>sort_order<span class="o">]</span><span class="w"> </span><span class="o">(</span>-m<span class="w"> </span>module<span class="w"> </span><span class="p">|</span><span class="w"> </span>myscript.py<span class="o">)</span>
@@ -6605,7 +6605,7 @@ Boolean flag as a pipeline parameter</li>
 <li>Use one of the profilers described above or any other profiler that can produce a file as an output</li>
 <li>
 <p>Inside of your Python script, create step output folder, e.g.:</p>
-<div class="highlight"><pre><span></span><code><span class="n">output_dir</span> <span class="o">=</span> <span class="s2">&quot;./outputs/profiler_results&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">output_dir</span> <span class="o">=</span> <span class="s2">"./outputs/profiler_results"</span>
 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 </li>

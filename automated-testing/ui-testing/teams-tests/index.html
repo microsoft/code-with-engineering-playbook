@@ -6821,30 +6821,30 @@
 <p>Once the app is installed, implement <a href="https://www.browserstack.com/guide/css-selectors-in-selenium">selectors</a> to <a href="https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/apps-upload#access-your-app">access your custom app</a> and to perform various actions within the app.</p>
 <h3 id="pipeline">Pipeline</h3>
 <p>If you are using Selenium and Edge as the browser, consider leveraging the <a href="https://hub.docker.com/r/selenium/standalone-edge">selenium/standalone-edge</a> Docker image which contains a standalone Selenium server with the Microsoft Edge browser installed. By default, it will run in headless mode, but by setting <code>START_XVFB</code> variable to <code>True</code>, you can control whether to start a virtual framebuffer server (Xvfb) that allows GUI applications to run without a display. Below is a code snippet which illustrates the usage of the image in a Gitlab pipeline:</p>
-<div class="highlight"><pre><span></span><code>...
-run-tests-dev:
-  allow_failure: false
-  image: ...
-  environment:
-    name: dev
-  stage: tests
-  services:
-    - name: selenium/standalone-edge:latest
-      alias: selenium
-      variables:
-        START_XVFB: &quot;true&quot;
-        description: &quot;Start Xvfb server&quot;
-...
+<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<span class="nt">run-tests-dev</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">allow_failure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev</span>
+<span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tests</span>
+<span class="w">  </span><span class="nt">services</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selenium/standalone-edge:latest</span>
+<span class="w">      </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selenium</span>
+<span class="w">      </span><span class="nt">variables</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">START_XVFB</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Start</span><span class="nv"> </span><span class="s">Xvfb</span><span class="nv"> </span><span class="s">server"</span>
+<span class="nn">...</span>
 </code></pre></div>
 <p>When running a test, you need to use the Selenium server URL for remote execution. With the definition from above, the URL is: <code>http://selenium:4444/wd/hub</code>.</p>
 <p>The code snippet below illustrates how you can initialize the Selenium driver to point to the remote Selenium server using JavaScript:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">var</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Builder</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">&quot;selenium-webdriver&quot;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">edge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">&quot;selenium-webdriver/edge&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">var</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Builder</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"selenium-webdriver"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">edge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"selenium-webdriver/edge"</span><span class="p">);</span>
 
 <span class="kd">var</span><span class="w"> </span><span class="nx">buildEdgeDriver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Builder</span><span class="p">().</span><span class="nx">forBrowser</span><span class="p">(</span><span class="s2">&quot;MicrosoftEdge&quot;</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">builder</span><span class="p">.</span><span class="nx">usingServer</span><span class="p">(</span><span class="s2">&quot;http://selenium:4444/wd/hub&quot;</span><span class="p">);</span>
-<span class="w">  </span><span class="nx">builder</span><span class="p">.</span><span class="nx">setEdgeOptions</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">edge</span><span class="p">.</span><span class="nx">Options</span><span class="p">().</span><span class="nx">addArguments</span><span class="p">(</span><span class="s2">&quot;--inprivate&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Builder</span><span class="p">().</span><span class="nx">forBrowser</span><span class="p">(</span><span class="s2">"MicrosoftEdge"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">builder</span><span class="p">.</span><span class="nx">usingServer</span><span class="p">(</span><span class="s2">"http://selenium:4444/wd/hub"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">builder</span><span class="p">.</span><span class="nx">setEdgeOptions</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">edge</span><span class="p">.</span><span class="nx">Options</span><span class="p">().</span><span class="nx">addArguments</span><span class="p">(</span><span class="s2">"--inprivate"</span><span class="p">));</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">builder</span><span class="p">.</span><span class="nx">build</span><span class="p">();</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -6967,11 +6967,11 @@ run-tests-dev:
 <li>
 <p>Go to <a href="https://inspector.appiumpro.com">https://inspector.appiumpro.com</a> and type in the following properties:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="nt">&quot;appium:deviceName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your-emulator-name&quot;</span><span class="p">,</span>
-<span class="nt">&quot;appium:appPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;com.microsoft.teams&quot;</span><span class="p">,</span>
-<span class="nt">&quot;appium:appActivity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;com.microsoft.skype.teams.Launcher&quot;</span><span class="p">,</span>
-<span class="nt">&quot;appium:automationName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UiAutomator2&quot;</span><span class="p">,</span>
-<span class="nt">&quot;platformName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Android&quot;</span>
+<span class="nt">"appium:deviceName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-emulator-name"</span><span class="p">,</span>
+<span class="nt">"appium:appPackage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.microsoft.teams"</span><span class="p">,</span>
+<span class="nt">"appium:appActivity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.microsoft.skype.teams.Launcher"</span><span class="p">,</span>
+<span class="nt">"appium:automationName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"UiAutomator2"</span><span class="p">,</span>
+<span class="nt">"platformName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Android"</span>
 <span class="p">}</span>
 </code></pre></div>
 </li>
@@ -6998,13 +6998,13 @@ run-tests-dev:
 Assuming you are using <a href="https://webdriver.io/">webdriverio</a> as the client, you would need to initialize the remote connection as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="mf">4723</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">hostname</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;your-hostname&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">hostname</span><span class="o">:</span><span class="w"> </span><span class="s2">"your-hostname"</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">capabilities</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">platformName</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;android&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;appium:deviceName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;the-name-of-the-virtual-device&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;appium:appPackage&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;com.microsoft.teams&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;appium:appActivity&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;com.microsoft.skype.teams.Launcher&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;appium:automationName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;the-name-of-the-driver&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">platformName</span><span class="o">:</span><span class="w"> </span><span class="s2">"android"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"appium:deviceName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"the-name-of-the-virtual-device"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"appium:appPackage"</span><span class="o">:</span><span class="w"> </span><span class="s2">"com.microsoft.teams"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"appium:appActivity"</span><span class="o">:</span><span class="w"> </span><span class="s2">"com.microsoft.skype.teams.Launcher"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"appium:automationName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"the-name-of-the-driver"</span><span class="p">,</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">    </span><span class="p">};</span>
 

@@ -6655,20 +6655,20 @@ install the following packages as dev-dependencies:</p>
 <p>Add a <code>.eslintrc.js</code> to the root of your project:</p>
 <div class="highlight"><pre><span></span><code><span class="nx">module</span><span class="p">.</span><span class="nx">exports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">root</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">parser</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;@typescript-eslint/parser&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">parser</span><span class="o">:</span><span class="w"> </span><span class="s1">'@typescript-eslint/parser'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s1">&#39;@typescript-eslint&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'@typescript-eslint'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="k">extends</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s1">&#39;eslint:recommended&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;plugin:@typescript-eslint/eslint-recommended&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;plugin:@typescript-eslint/recommended&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'eslint:recommended'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'plugin:@typescript-eslint/eslint-recommended'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'plugin:@typescript-eslint/recommended'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="p">};</span>
 </code></pre></div>
 <p>Add the following to the <code>scripts</code> of your <code>package.json</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;scripts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;lint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"lint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>This will lint all <code>.js</code>, <code>.jsx</code>, <code>.ts</code>, <code>.tsx</code> files in your project and omit any files or
@@ -6685,16 +6685,16 @@ directories specified in your <code>.gitignore</code>.</p>
 <p>Add <code>prettier</code> to your <code>.eslintrc.js</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nx">module</span><span class="p">.</span><span class="nx">exports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">root</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">parser</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;@typescript-eslint/parser&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">parser</span><span class="o">:</span><span class="w"> </span><span class="s1">'@typescript-eslint/parser'</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s1">&#39;@typescript-eslint&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'@typescript-eslint'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="k">extends</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s1">&#39;eslint:recommended&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;plugin:@typescript-eslint/eslint-recommended&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;plugin:@typescript-eslint/recommended&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;prettier/@typescript-eslint&#39;</span><span class="p">,</span>
-<span class="w">    </span><span class="s1">&#39;plugin:prettier/recommended&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'eslint:recommended'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'plugin:@typescript-eslint/eslint-recommended'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'plugin:@typescript-eslint/recommended'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'prettier/@typescript-eslint'</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'plugin:prettier/recommended'</span><span class="p">,</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -6704,16 +6704,16 @@ directories specified in your <code>.gitignore</code>.</p>
 <p>Create a <code>.vscode</code> folder in the root of your project and add the following to your
 <code>.vscode/settings.json</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;editor.codeActionsOnSave&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;source.fixAll.eslint&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"editor.codeActionsOnSave"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"source.fixAll.eslint"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>By default, we use the following overrides should be added to the VS Code configuration to standardize on single quotes, a four space drop, and to do ESLinting:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;prettier.singleQuote&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;prettier.eslintIntegration&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;prettier.tabWidth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">    </span><span class="nt">"prettier.singleQuote"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"prettier.eslintIntegration"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"prettier.tabWidth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="setting-up-testing">Setting Up Testing</h2>
@@ -6725,11 +6725,11 @@ directories specified in your <code>.gitignore</code>.</p>
 <h2 id="build-validation">Build Validation</h2>
 <p>To automate this process in Azure Devops you can add the following snippet to your pipeline definition yaml file. This will lint any scripts in the <code>./scripts/</code> folder.</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Npm@1</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Lint&#39;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Lint'</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;custom&#39;</span>
-<span class="w">    </span><span class="nt">customCommand</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;run</span><span class="nv"> </span><span class="s">lint&#39;</span>
-<span class="w">    </span><span class="nt">workingDir</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;./scripts/&#39;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">'custom'</span>
+<span class="w">    </span><span class="nt">customCommand</span><span class="p">:</span><span class="w"> </span><span class="s">'run</span><span class="nv"> </span><span class="s">lint'</span>
+<span class="w">    </span><span class="nt">workingDir</span><span class="p">:</span><span class="w"> </span><span class="s">'./scripts/'</span>
 </code></pre></div>
 <h2 id="pre-commit-hooks">Pre-Commit Hooks</h2>
 <p>All developers should run <code>eslint</code> in a pre-commit hook to ensure standard formatting. We highly recommend using an editor integration like <a href="https://github.com/Microsoft/vscode-eslint">vscode-eslint</a> to provide realtime feedback.</p>

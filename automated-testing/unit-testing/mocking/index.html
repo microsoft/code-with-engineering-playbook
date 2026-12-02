@@ -6854,14 +6854,14 @@ mock correctly. For a very simple example, look at this class:</p>
 <p>When testing the <code>GetName</code> method, you can set up a mock search client to return a certain value. Then, it’s easy to
 assert that the return value is, in fact, this value from the mock.</p>
 <div class="highlight"><pre><span></span><code><span class="n">mockSearchClient</span><span class="p">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">GetName</span><span class="p">(</span><span class="n">id</span><span class="p">))</span>
-<span class="w">   </span><span class="p">.</span><span class="n">ReturnsAsync</span><span class="p">(</span><span class="s">&quot;myResult&quot;</span><span class="p">);</span>
+<span class="w">   </span><span class="p">.</span><span class="n">ReturnsAsync</span><span class="p">(</span><span class="s">"myResult"</span><span class="p">);</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">searchController</span><span class="p">.</span><span class="n">GetName</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
-<span class="n">Assert</span><span class="p">.</span><span class="n">Equal</span><span class="p">(</span><span class="s">&quot;myResult&quot;</span><span class="p">,</span><span class="n">result</span><span class="p">.</span><span class="n">Value</span><span class="p">);</span>
+<span class="n">Assert</span><span class="p">.</span><span class="n">Equal</span><span class="p">(</span><span class="s">"myResult"</span><span class="p">,</span><span class="n">result</span><span class="p">.</span><span class="n">Value</span><span class="p">);</span>
 </code></pre></div>
 <p>But now, your method could look like this, and the test would still pass:</p>
 <div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">GetName</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;myResult&quot;</span><span class="p">;</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="s">"myResult"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Similarly, if you set up your mock wrong, the test would fail even though the logic inside the method is sound. For efficient
@@ -6891,7 +6891,7 @@ store the options in a callback for later assertions.</p>
 <span class="n">mockSearchClient</span>
 <span class="w">   </span><span class="p">.</span><span class="n">Setup</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">      </span><span class="n">x</span><span class="p">.</span><span class="n">Search</span><span class="p">(</span>
-<span class="w">         </span><span class="s">&quot;[This parameter is most relevant]&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="s">"[This parameter is most relevant]"</span><span class="p">,</span>
 <span class="w">         </span><span class="n">It</span><span class="p">.</span><span class="n">IsAny</span><span class="o">&lt;</span><span class="n">SearchOptions</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">      </span><span class="p">)</span>
 <span class="w">   </span><span class="p">)</span>

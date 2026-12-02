@@ -6541,33 +6541,33 @@
 <p>There is no <code>if</code> <em>per se</em> in Terraform to define whether a specific resource should be deployed or not based on a variable value. However, we can use the <a href="https://developer.hashicorp.com/terraform/language/meta-arguments/count"><code>count</code></a> meta-argument. The strength of this meta-argument is if its value is <code>0</code>, the block is skipped.</p>
 <p>Here is below the code snippets for this deployment:</p>
 <ul>
-<li>variables.tf<div class="highlight"><pre><span></span><code><span class="kr">variable</span><span class="w"> </span><span class="nv">&quot;behind_vnet&quot;</span><span class="w"> </span><span class="p">{</span>
+<li>variables.tf<div class="highlight"><pre><span></span><code><span class="kr">variable</span><span class="w"> </span><span class="nv">"behind_vnet"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="na">type</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="kt">bool</span>
 <span class="p">}</span>
 </code></pre></div>
 </li>
 </ul>
 <ul>
-<li>main.tf<div class="highlight"><pre><span></span><code><span class="kr">resource</span><span class="w"> </span><span class="nc">&quot;azurerm_virtual_network&quot;</span><span class="w"> </span><span class="nv">&quot;vnet&quot;</span><span class="w"> </span><span class="p">{</span>
+<li>main.tf<div class="highlight"><pre><span></span><code><span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_virtual_network"</span><span class="w"> </span><span class="nv">"vnet"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="na">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.behind_vnet</span><span class="w"> </span><span class="p">?</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="m">0</span>
 
-<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyVnet&quot;</span>
+<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">"MyVnet"</span>
 <span class="w">    </span><span class="na">address_space</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">x.x.x.x</span><span class="err">/</span><span class="m">16</span><span class="p">]</span>
-<span class="w">    </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyResourceGroup&quot;</span>
-<span class="w">    </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WestEurope&quot;</span>
+<span class="w">    </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MyResourceGroup"</span>
+<span class="w">    </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">"WestEurope"</span>
 
 <span class="w">    </span><span class="p">...</span>
 
 <span class="w">    </span><span class="nb">subnet</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="na">name</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;subnet_1&quot;</span>
-<span class="w">        </span><span class="na">address_prefix</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;x.x.x.x/24&quot;</span>
+<span class="w">        </span><span class="na">name</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s2">"subnet_1"</span>
+<span class="w">        </span><span class="na">address_prefix</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">"x.x.x.x/24"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="kr">resource</span><span class="w"> </span><span class="nc">&quot;azurerm_storage_account&quot;</span><span class="w"> </span><span class="nv">&quot;storage_account&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;storage&quot;</span>
-<span class="w">    </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyResourceGroup&quot;</span>
-<span class="w">    </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WestEurope&quot;</span>
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_storage_account"</span><span class="w"> </span><span class="nv">"storage_account"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">"storage"</span>
+<span class="w">    </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MyResourceGroup"</span>
+<span class="w">    </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">"WestEurope"</span>
 <span class="w">    </span><span class="na">tags</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="nv">var.tags</span>
 
 <span class="w">    </span><span class="p">...</span>
@@ -6575,23 +6575,23 @@
 <span class="w">    </span><span class="na">public_network_access_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.behind_vnet</span><span class="w"> </span><span class="p">?</span><span class="w"> </span><span class="no">false</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="no">true</span>
 <span class="p">}</span>
 
-<span class="kr">resource</span><span class="w"> </span><span class="nc">&quot;azurerm_private_endpoint&quot;</span><span class="w"> </span><span class="nv">&quot;storage_account_table_private_endpoint&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_private_endpoint"</span><span class="w"> </span><span class="nv">"storage_account_table_private_endpoint"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="na">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.behind_vnet</span><span class="w"> </span><span class="p">?</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="m">0</span>
 
-<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pe-storage&quot;</span>
+<span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">"pe-storage"</span>
 <span class="w">    </span><span class="na">subnet_id</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="nv">azurerm_virtual_network.vnet[0].subnet[0].id</span>
 
 <span class="w">    </span><span class="p">...</span>
 
 <span class="w">    </span><span class="nb">private_service_connection</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="na">name</span><span class="w">                           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;psc-storage&quot;</span>
+<span class="w">        </span><span class="na">name</span><span class="w">                           </span><span class="o">=</span><span class="w"> </span><span class="s2">"psc-storage"</span>
 <span class="w">        </span><span class="na">private_connection_resource_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">azurerm_storage_account.storage_account.id</span>
-<span class="w">        </span><span class="na">subresource_names</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">        </span><span class="na">subresource_names</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"table"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">        </span><span class="p">...</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="nb">private_dns_zone_group</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;privateDnsZoneGroup&quot;</span>
+<span class="w">        </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"privateDnsZoneGroup"</span>
 <span class="w">        </span><span class="p">...</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>

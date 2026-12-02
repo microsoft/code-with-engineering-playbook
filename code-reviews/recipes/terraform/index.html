@@ -6740,35 +6740,35 @@ then checks for formatting and common errors.</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#! /bin/bash</span>
 <span class="nb">set</span><span class="w"> </span>-e
 
-<span class="nv">SCRIPT_DIR</span><span class="o">=</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BASH_SOURCE</span><span class="s2">&quot;</span><span class="k">)</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SCRIPT_DIR</span><span class="s2">&quot;</span>
+<span class="nv">SCRIPT_DIR</span><span class="o">=</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$BASH_SOURCE</span><span class="s2">"</span><span class="k">)</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCRIPT_DIR</span><span class="s2">"</span>
 
 <span class="nv">TF_VERSION</span><span class="o">=</span><span class="m">0</span>.12.4
 <span class="nv">TF_LINT_VERSION</span><span class="o">=</span><span class="m">0</span>.9.1
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Installing Terraform 0.12&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Installing Terraform 0.12"</span>
 <span class="c1"># Install terraform tooling for linting terraform</span>
 wget<span class="w"> </span>-q<span class="w"> </span>https://releases.hashicorp.com/terraform/<span class="si">${</span><span class="nv">TF_VERSION</span><span class="si">}</span>/terraform_<span class="si">${</span><span class="nv">TF_VERSION</span><span class="si">}</span>_linux_amd64.zip<span class="w"> </span>-O<span class="w"> </span>/tmp/terraform.zip
 sudo<span class="w"> </span>unzip<span class="w"> </span>-q<span class="w"> </span>-o<span class="w"> </span>-d<span class="w"> </span>/usr/local/bin/<span class="w"> </span>/tmp/terraform.zip
 
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Install tflint (3rd party)&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Install tflint (3rd party)"</span>
 wget<span class="w"> </span>-q<span class="w"> </span>https://github.com/wata727/tflint/releases/download/v<span class="si">${</span><span class="nv">TF_LINT_VERSION</span><span class="si">}</span>/tflint_linux_amd64.zip<span class="w"> </span>-O<span class="w"> </span>/tmp/tflint.zip
 sudo<span class="w"> </span>unzip<span class="w"> </span>-q<span class="w"> </span>-o<span class="w"> </span>-d<span class="w"> </span>/usr/local/bin/<span class="w"> </span>/tmp/tflint.zip
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Terraform version&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Terraform version"</span>
 terraform<span class="w"> </span>-version
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Terraform Format (if this fails use &#39;terraform fmt -recursive&#39; command to resolve&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Terraform Format (if this fails use 'terraform fmt -recursive' command to resolve"</span>
 terraform<span class="w"> </span>fmt<span class="w"> </span>-recursive<span class="w"> </span>-diff<span class="w"> </span>-check
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; tflint&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; tflint"</span>
 tflint
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Terraform init&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Terraform init"</span>
 terraform<span class="w"> </span>init
 
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;\n\n&gt;&gt;&gt; Terraform validate&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n&gt;&gt;&gt; Terraform validate"</span>
 terraform<span class="w"> </span>validate
 </code></pre></div>
 <h2 id="code-review-checklist">Code Review Checklist</h2>

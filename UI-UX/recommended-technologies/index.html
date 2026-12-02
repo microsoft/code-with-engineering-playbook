@@ -7167,13 +7167,13 @@ This will start a CLI interface that will create multiple types of projects that
 <p><strong>Configure MSAL</strong>:
     Create a configuration file to set up your MSAL instance with your Entra ID credentials.</p>
 <div class="highlight"><pre><span></span><code>  ```typescript
-  import { PublicClientApplication, Configuration } from &quot;@azure/msal-browser&quot;;
+  import { PublicClientApplication, Configuration } from "@azure/msal-browser";
 
   const msalConfig: Configuration = {
       auth: {
-          clientId: &quot;your-client-id&quot;,
-          authority: &quot;//login.microsoftonline.com/your-tenant-id&quot;,
-          redirectUri: &quot;//localhost:3000&quot;,
+          clientId: "your-client-id",
+          authority: "//login.microsoftonline.com/your-tenant-id",
+          redirectUri: "//localhost:3000",
       },
   };
 
@@ -7185,17 +7185,17 @@ This will start a CLI interface that will create multiple types of projects that
 <p><strong>Wrap Your Application</strong>:
     Use the <code>MsalProvider</code> to wrap your React application.</p>
 <div class="highlight"><pre><span></span><code>  ```typescript
-  import React from &quot;react&quot;;
-  import ReactDOM from &quot;react-dom&quot;;
-  import { MsalProvider } from &quot;@azure/msal-react&quot;;
-  import { msalInstance } from &quot;./authConfig&quot;;
-  import App from &quot;./App&quot;;
+  import React from "react";
+  import ReactDOM from "react-dom";
+  import { MsalProvider } from "@azure/msal-react";
+  import { msalInstance } from "./authConfig";
+  import App from "./App";
 
   ReactDOM.render(
       &lt;MsalProvider instance={msalInstance}&gt;
           &lt;App /&gt;
       &lt;/MsalProvider&gt;,
-      document.getElementById(&quot;root&quot;)
+      document.getElementById("root")
   );
   ```
 </code></pre></div>
@@ -7220,12 +7220,12 @@ VITE_API_URL=[sample URL]
 
 <span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">apiUrl</span><span class="si">}</span><span class="sb">/endpoint`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s1">&#39;Authorization&#39;</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">apiKey</span><span class="si">}</span><span class="sb">`</span>
+<span class="w">        </span><span class="s1">'Authorization'</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">apiKey</span><span class="si">}</span><span class="sb">`</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">})</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">response</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">())</span>
 <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">data</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">))</span>
-<span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error fetching data:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+<span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Error fetching data:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7263,7 +7263,7 @@ VITE_API_URL=[example value]
 &lt;div dangerouslySetInnerHTML={{ __html: userContent }} /&gt;
 
 // Prefer this
-import DOMPurify from &#39;dompurify&#39;;
+import DOMPurify from 'dompurify';
 
 const sanitizedContent: string = DOMPurify.sanitize(userContent);
 &lt;div dangerouslySetInnerHTML={{ __html: sanitizedContent }} /&gt;
@@ -7287,19 +7287,19 @@ const sanitizedContent: string = DOMPurify.sanitize(userContent);
 <li>
 <p><strong>Create an Axios Instance</strong>:
     Configure an Axios instance to include the Bearer token in the Authorization header for all requests.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">axios</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">AxiosRequestConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;axios&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">msalInstance</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./authConfig&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">AuthenticationResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@azure/msal-browser&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">axios</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">AxiosRequestConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'axios'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">msalInstance</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./authConfig'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">AuthenticationResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@azure/msal-browser'</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">apiClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">axios</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
-<span class="w">    </span><span class="nx">baseURL</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;[sample URL]&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">baseURL</span><span class="o">:</span><span class="w"> </span><span class="s1">'[sample URL]'</span><span class="p">,</span>
 <span class="p">});</span>
 
 <span class="nx">apiClient</span><span class="p">.</span><span class="nx">interceptors</span><span class="p">.</span><span class="nx">request</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="kt">AxiosRequestConfig</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">msalInstance</span><span class="p">.</span><span class="nx">getAllAccounts</span><span class="p">();</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">accounts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nx">scopes</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;api://your-api-scope/.default&#39;</span><span class="p">],</span>
+<span class="w">            </span><span class="nx">scopes</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'api://your-api-scope/.default'</span><span class="p">],</span>
 <span class="w">            </span><span class="nx">account</span><span class="o">:</span><span class="w"> </span><span class="kt">accounts</span><span class="p">[</span><span class="mf">0</span><span class="p">],</span>
 <span class="w">        </span><span class="p">};</span>
 <span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="kt">AuthenticationResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">msalInstance</span><span class="p">.</span><span class="nx">acquireTokenSilent</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span>
@@ -7319,8 +7319,8 @@ const sanitizedContent: string = DOMPurify.sanitize(userContent);
 </ol>
 <h3 id="making-api-calls">Making API Calls</h3>
 <p>Use the configured Axios instance to make API calls within your React components.</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">React</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useEffect</span><span class="p">,</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;react&#39;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="nx">apiClient</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./apiClient&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">React</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useEffect</span><span class="p">,</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">apiClient</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./apiClient'</span><span class="p">;</span>
 
 <span class="kd">interface</span><span class="w"> </span><span class="nx">DataType</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Define the shape of your data here</span>
@@ -7335,10 +7335,10 @@ const sanitizedContent: string = DOMPurify.sanitize(userContent);
 <span class="w">    </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">fetchData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">apiClient</span><span class="p">.</span><span class="nx">get</span><span class="o">&lt;</span><span class="nx">DataType</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">&#39;/endpoint&#39;</span><span class="p">);</span>
+<span class="w">                </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">apiClient</span><span class="p">.</span><span class="nx">get</span><span class="o">&lt;</span><span class="nx">DataType</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'/endpoint'</span><span class="p">);</span>
 <span class="w">                </span><span class="nx">setData</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error fetching data&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Error fetching data'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">};</span>
 
@@ -7347,7 +7347,7 @@ const sanitizedContent: string = DOMPurify.sanitize(userContent);
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="p">{</span><span class="nx">data</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">&lt;</span><span class="nx">pre</span><span class="o">&gt;</span><span class="p">{</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)}</span><span class="o">&lt;</span><span class="err">/pre&gt; : &#39;Loading...&#39;}</span>
+<span class="w">            </span><span class="p">{</span><span class="nx">data</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">&lt;</span><span class="nx">pre</span><span class="o">&gt;</span><span class="p">{</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)}</span><span class="o">&lt;</span><span class="err">/pre&gt; : 'Loading...'}</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="err">/div&gt;</span>
 <span class="w">    </span><span class="p">);</span>
 <span class="p">};</span>

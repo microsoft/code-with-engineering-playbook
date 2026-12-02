@@ -6541,15 +6541,15 @@
 <p>The first step in our pipeline is to run the <code>docker build</code> command with a temporary tag and the required build arguments:</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BuildImage</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Build</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">via</span><span class="nv"> </span><span class="s">docker&#39;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Build</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">via</span><span class="nv"> </span><span class="s">docker'</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(System.DefaultWorkingDirectory)${{</span><span class="nv"> </span><span class="s">parameters.buildDirectory</span><span class="nv"> </span><span class="s">}}&quot;</span>
-<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;inline&#39;</span>
+<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"$(System.DefaultWorkingDirectory)${{</span><span class="nv"> </span><span class="s">parameters.buildDirectory</span><span class="nv"> </span><span class="s">}}"</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'inline'</span>
 <span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">docker build -t ${{ parameters.imageName }} --build-arg YOUR_BUILD_ARG -f ${{ parameters.dockerfileName }} .</span>
 <span class="w">  </span><span class="nt">env</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">PredefinedPassword</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(Password)</span>
-<span class="w">    </span><span class="nt">NewVariable</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;newVariableValue&quot;</span>
+<span class="w">    </span><span class="nt">NewVariable</span><span class="p">:</span><span class="w"> </span><span class="s">"newVariableValue"</span>
 </code></pre></div>
 <p>This task includes the parameters <code>buildDirectory</code>, <code>imageName</code> and <code>dockerfileName</code>, which have to be set beforehand.
 This task can for example be used in a template for multiple containers to improve code reuse.</p>
@@ -6560,20 +6560,20 @@ This task can for example be used in a template for multiple containers to impro
 For more details on tox please visit the tox section of this repository or visit <a href="https://tox.wiki/en/latest/user_guide.html">the official tox documentation page</a>.</p>
 <p>Before we test the container, we are checking for exposed credentials in the docker image history.
 If known passwords, used to access our internal resources, are exposed here, the build step will fail:</p>
-<div class="highlight"><pre><span></span><code>- task: Bash@3
-  name: CheckIfPasswordInDockerHistory
-  displayName: &#39;Check for password in docker history&#39;
-  inputs:
-    workingDirectory: &quot;$(System.DefaultWorkingDirectory)&quot;
-    targetType: &#39;inline&#39;
-    failOnStdErr: true
-    script: |
-      if docker image history --no-trunc ${{ parameters.imageName }} | grep -qF $PredefinedPassword; then
-        exit 1;
-      fi
-      exit 0;
-  env:
-    PredefinedPassword: $(Password)
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CheckIfPasswordInDockerHistory</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Check</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">password</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">docker</span><span class="nv"> </span><span class="s">history'</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"$(System.DefaultWorkingDirectory)"</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'inline'</span>
+<span class="w">    </span><span class="nt">failOnStdErr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">if docker image history --no-trunc ${{ parameters.imageName }} | grep -qF $PredefinedPassword; then</span>
+<span class="w">        </span><span class="no">exit 1;</span>
+<span class="w">      </span><span class="no">fi</span>
+<span class="w">      </span><span class="no">exit 0;</span>
+<span class="w">  </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">PredefinedPassword</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(Password)</span>
 </code></pre></div>
 <p>After the credential test, the container is tested through the pytest extension <a href="https://testinfra.readthedocs.io/en/latest/">testinfra</a>.
 Testinfra is a Python-based tool which can be used to start a container, gather prerequisites, test the container and shut it down again, without any effort besides writing the tests. These tests can for example include:</p>
@@ -6586,25 +6586,25 @@ Testinfra is a Python-based tool which can be used to start a container, gather 
 <p>For a complete collection of capabilities and requirements, please visit <a href="https://github.com/pytest-dev/pytest-testinfra">the testinfra project on GitHub</a>.</p>
 <p>A few methods of a Linux-based container test can look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_dependencies</span><span class="p">(</span><span class="n">host</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">    Check all files needed to run the container properly.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">env_file</span> <span class="o">=</span> <span class="s2">&quot;/app/environment.sh.env&quot;</span>
+<span class="sd">    '''</span>
+    <span class="n">env_file</span> <span class="o">=</span> <span class="s2">"/app/environment.sh.env"</span>
     <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">file</span><span class="p">(</span><span class="n">env_file</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span>
 
-    <span class="n">activate_sh_path</span> <span class="o">=</span> <span class="s2">&quot;/app/start.sh&quot;</span>
+    <span class="n">activate_sh_path</span> <span class="o">=</span> <span class="s2">"/app/start.sh"</span>
     <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">file</span><span class="p">(</span><span class="n">activate_sh_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_container_running</span><span class="p">(</span><span class="n">host</span><span class="p">):</span>
-    <span class="n">process</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">process</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">comm</span><span class="o">=</span><span class="s2">&quot;start.sh&quot;</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">process</span><span class="o">.</span><span class="n">user</span> <span class="o">==</span> <span class="s2">&quot;root&quot;</span>
+    <span class="n">process</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">process</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">comm</span><span class="o">=</span><span class="s2">"start.sh"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">process</span><span class="o">.</span><span class="n">user</span> <span class="o">==</span> <span class="s2">"root"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_host_system</span><span class="p">(</span><span class="n">host</span><span class="p">):</span>
-    <span class="n">system_type</span> <span class="o">=</span> <span class="s1">&#39;linux&#39;</span>
-    <span class="n">distribution</span> <span class="o">=</span> <span class="s1">&#39;ubuntu&#39;</span>
-    <span class="n">release</span> <span class="o">=</span> <span class="s1">&#39;18.04&#39;</span>
+    <span class="n">system_type</span> <span class="o">=</span> <span class="s1">'linux'</span>
+    <span class="n">distribution</span> <span class="o">=</span> <span class="s1">'ubuntu'</span>
+    <span class="n">release</span> <span class="o">=</span> <span class="s1">'18.04'</span>
 
     <span class="k">assert</span> <span class="n">system_type</span> <span class="o">==</span> <span class="n">host</span><span class="o">.</span><span class="n">system_info</span><span class="o">.</span><span class="n">type</span>
     <span class="k">assert</span> <span class="n">distribution</span> <span class="o">==</span> <span class="n">host</span><span class="o">.</span><span class="n">system_info</span><span class="o">.</span><span class="n">distribution</span>
@@ -6614,31 +6614,31 @@ Testinfra is a Python-based tool which can be used to start a container, gather 
 <span class="k">def</span><span class="w"> </span><span class="nf">extract_env_var</span><span class="p">(</span><span class="n">file_content</span><span class="p">):</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
-    <span class="n">regex</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;ENV_VAR=</span><span class="se">\&quot;</span><span class="s2">(?P&lt;s&gt;[^</span><span class="se">\&quot;</span><span class="s2">]*)</span><span class="se">\&quot;</span><span class="s2">&quot;</span>
+    <span class="n">regex</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"ENV_VAR=</span><span class="se">\"</span><span class="s2">(?P&lt;s&gt;[^</span><span class="se">\"</span><span class="s2">]*)</span><span class="se">\"</span><span class="s2">"</span>
 
     <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">regex</span><span class="p">,</span> <span class="n">file_content</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'s'</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_ports_exposed</span><span class="p">(</span><span class="n">host</span><span class="p">):</span>
-    <span class="n">port1</span> <span class="o">=</span> <span class="s2">&quot;9010&quot;</span>
-    <span class="n">st1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;grep -q </span><span class="si">{</span><span class="n">port1</span><span class="si">}</span><span class="s2"> /app/Dockerfile &amp;&amp; echo &#39;true&#39; || echo &#39;false&#39;&quot;</span>
+    <span class="n">port1</span> <span class="o">=</span> <span class="s2">"9010"</span>
+    <span class="n">st1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"grep -q </span><span class="si">{</span><span class="n">port1</span><span class="si">}</span><span class="s2"> /app/Dockerfile &amp;&amp; echo 'true' || echo 'false'"</span>
     <span class="n">cmd1</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">st1</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">cmd1</span><span class="o">.</span><span class="n">stdout</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_listening_simserver_sockets</span><span class="p">(</span><span class="n">host</span><span class="p">):</span>
-    <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="s2">&quot;tcp://0.0.0.0:32512&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_listening</span>
-    <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="s2">&quot;tcp://0.0.0.0:32513&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_listening</span>
+    <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="s2">"tcp://0.0.0.0:32512"</span><span class="p">)</span><span class="o">.</span><span class="n">is_listening</span>
+    <span class="k">assert</span> <span class="n">host</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="s2">"tcp://0.0.0.0:32513"</span><span class="p">)</span><span class="o">.</span><span class="n">is_listening</span>
 </code></pre></div>
 <p>To start the test, a <a href="http://pytest.org">pytest</a> command is executed through tox.</p>
 <p>A task containing the tox command can look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RunTestCommands</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Test</span><span class="nv"> </span><span class="s">-</span><span class="nv"> </span><span class="s">Run</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">commands&quot;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Test</span><span class="nv"> </span><span class="s">-</span><span class="nv"> </span><span class="s">Run</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">commands"</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(System.DefaultWorkingDirectory)&quot;</span>
-<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;inline&#39;</span>
+<span class="w">    </span><span class="nt">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">"$(System.DefaultWorkingDirectory)"</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'inline'</span>
 <span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">tox -e testinfra-${{ parameters.makeTarget }} -- ${{ parameters.imageName }}</span>
 <span class="w">    </span><span class="nt">failOnStderr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -6647,13 +6647,13 @@ Testinfra is a Python-based tool which can be used to start a container, gather 
 <div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>-vv<span class="w"> </span>tests/<span class="o">{</span>env:CONTEXT<span class="o">}</span><span class="w"> </span>--container-image<span class="o">={</span>posargs:<span class="o">{</span>env:IMAGE_TAG<span class="o">}}</span><span class="w"> </span>--volume<span class="o">={</span>env:VOLUME<span class="o">}</span>
 </code></pre></div>
 <p>As a last task of this pipeline to build and test the container, we set a variable called <code>testsPassed</code> which is only <code>true</code>, if the previous tasks succeeded:</p>
-<div class="highlight"><pre><span></span><code>- task: Bash@3
-  name: UpdateTestResultVariable
-  condition: succeeded()
-  inputs:
-    targetType: &#39;inline&#39;
-    script: |
-      echo &#39;##vso[task.setvariable variable=testsPassed]true&#39;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UpdateTestResultVariable</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">succeeded()</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'inline'</span>
+<span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">echo '##vso[task.setvariable variable=testsPassed]true'</span>
 </code></pre></div>
 <h2 id="push-the-container">Push the Container</h2>
 <p>After building and testing, if our container runs as expected, we want to release it to our Azure Container Registry (ACR) to be used by our larger application. Before that, we want to automate the push behavior and define a meaningful tag.</p>
@@ -6661,15 +6661,15 @@ Testinfra is a Python-based tool which can be used to start a container, gather 
 This can be done by checking for the <code>testsPassed</code> variable we introduced at the end of our testing.</p>
 <p>If the test failed, we want to add a failed suffix at the end of the tag:</p>
 <!-- markdownlint-disable MD013 -->
-<div class="highlight"><pre><span></span><code>- task: Bash@3
-  name: SetFailedSuffixTag
-  displayName: &quot;Set failed suffix, if the tests failed.&quot;
-  condition: and(eq(variables[&#39;testsPassed&#39;], false), ne(variables[&#39;Build.SourceBranchName&#39;], &#39;main&#39;))
-  # if this is not a release and failed -&gt; retag the image to add failedSuffix
-  inputs:
-    targetType: inline
-    script: |
-      docker tag ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }} ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }}$(failedSuffix)
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SetFailedSuffixTag</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Set</span><span class="nv"> </span><span class="s">failed</span><span class="nv"> </span><span class="s">suffix,</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">tests</span><span class="nv"> </span><span class="s">failed."</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">and(eq(variables['testsPassed'], false), ne(variables['Build.SourceBranchName'], 'main'))</span>
+<span class="w">  </span><span class="c1"># if this is not a release and failed -&gt; retag the image to add failedSuffix</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inline</span>
+<span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">docker tag ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }} ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }}$(failedSuffix)</span>
 </code></pre></div>
 <!-- markdownlint-enable MD013 -->
 
@@ -6678,17 +6678,17 @@ are not on the <em>main</em> branch, as we don't want to push failed containers 
 This helps us to keep our production environment clean.</p>
 <p>The value for imageRepository was defined in another template, along with
 the <code>failedSuffix</code> and <code>testsPassed</code>:</p>
-<div class="highlight"><pre><span></span><code>parameters:
-  - name: component
+<div class="highlight"><pre><span></span><code><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">component</span>
 
-variables:
-  testsPassed: false
-  failedSuffix: &quot;-failed&quot;
-  # the imageRepo will changed based on dev or release
-  ${{ if eq( variables[&#39;Build.SourceBranchName&#39;], &#39;main&#39; ) }}:
-    imageRepository: &#39;stable/${{ parameters.component }}&#39;
-  ${{ if ne( variables[&#39;Build.SourceBranchName&#39;], &#39;main&#39; ) }}:
-    imageRepository: &#39;dev/${{ parameters.component }}&#39;
+<span class="nt">variables</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">testsPassed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">failedSuffix</span><span class="p">:</span><span class="w"> </span><span class="s">"-failed"</span>
+<span class="w">  </span><span class="c1"># the imageRepo will changed based on dev or release</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">${{ if eq( variables['Build.SourceBranchName'], 'main' ) }}</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">imageRepository</span><span class="p">:</span><span class="w"> </span><span class="s">'stable/${{</span><span class="nv"> </span><span class="s">parameters.component</span><span class="nv"> </span><span class="s">}}'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">${{ if ne( variables['Build.SourceBranchName'], 'main' ) }}</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">imageRepository</span><span class="p">:</span><span class="w"> </span><span class="s">'dev/${{</span><span class="nv"> </span><span class="s">parameters.component</span><span class="nv"> </span><span class="s">}}'</span>
 </code></pre></div>
 <p>The imageTag is open to discussion, as it depends highly on how your team wants
 to use the container. We went for <code>Build.SourceVersion</code> which is the commit ID
@@ -6699,51 +6699,51 @@ This allows you to easily track the origin of the container and aids debugging.<
 <p>After a tag was added to the container, the image must be pushed.
 This can be done with the following task:</p>
 <!-- markdownlint-disable MD013 -->
-<div class="highlight"><pre><span></span><code>- task: Docker@1
-  name: pushFailedDockerImage
-  displayName: &#39;Pushes failed image via Docker&#39;
-  condition: and(eq(variables[&#39;testsPassed&#39;], false), ne(variables[&#39;Build.SourceBranchName&#39;], &#39;main&#39;))
-  # if this is not a release and failed -&gt; push the image with the failed tag
-  inputs:
-    containerregistrytype: &#39;Azure Container Registry&#39;
-    azureSubscriptionEndpoint: ${{ parameters.serviceConnection }}
-    azureContainerRegistry: ${{ parameters.containerRegistry }}
-    command: &#39;Push an image&#39;
-    imageName: &#39;${{ parameters.imageRepository }}:${{ parameters.imageTag }}$(failedSuffix)&#39;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Docker@1</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pushFailedDockerImage</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Pushes</span><span class="nv"> </span><span class="s">failed</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">via</span><span class="nv"> </span><span class="s">Docker'</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">and(eq(variables['testsPassed'], false), ne(variables['Build.SourceBranchName'], 'main'))</span>
+<span class="w">  </span><span class="c1"># if this is not a release and failed -&gt; push the image with the failed tag</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">containerregistrytype</span><span class="p">:</span><span class="w"> </span><span class="s">'Azure</span><span class="nv"> </span><span class="s">Container</span><span class="nv"> </span><span class="s">Registry'</span>
+<span class="w">    </span><span class="nt">azureSubscriptionEndpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.serviceConnection }}</span>
+<span class="w">    </span><span class="nt">azureContainerRegistry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.containerRegistry }}</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">'Push</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">image'</span>
+<span class="w">    </span><span class="nt">imageName</span><span class="p">:</span><span class="w"> </span><span class="s">'${{</span><span class="nv"> </span><span class="s">parameters.imageRepository</span><span class="nv"> </span><span class="s">}}:${{</span><span class="nv"> </span><span class="s">parameters.imageTag</span><span class="nv"> </span><span class="s">}}$(failedSuffix)'</span>
 </code></pre></div>
 <!-- markdownlint-enable MD013 -->
 
 <p>Similarly, these are the steps to publish the container to the ACR,
 if the tests succeeded:</p>
 <!-- markdownlint-disable MD013 -->
-<div class="highlight"><pre><span></span><code>- task: Bash@3
-  name: SetLatestSuffixTag
-  displayName: &quot;Set latest suffix, if the tests succeed.&quot;
-  condition:  eq(variables[&#39;testsPassed&#39;], true)
-  inputs:
-    targetType: inline
-    script: |
-      docker tag ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }} ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:latest
-- task: Docker@1
-  name: pushSuccessfulDockerImageSha
-  displayName: &#39;Pushes successful image via Docker&#39;
-  condition: eq(variables[&#39;testsPassed&#39;], true)
-  inputs:
-    containerregistrytype: &#39;Azure Container Registry&#39;
-    azureSubscriptionEndpoint: ${{ parameters.serviceConnection }}
-    azureContainerRegistry: ${{ parameters.containerRegistry }}
-    command: &#39;Push an image&#39;
-    imageName: &#39;${{ parameters.imageRepository }}:${{ parameters.imageTag }}&#39;
-- task: Docker@1
-  name: pushSuccessfulDockerImageLatest
-  displayName: &#39;Pushes successful image as latest&#39;
-  condition: eq(variables[&#39;testsPassed&#39;], true)
-  inputs:
-    containerregistrytype: &#39;Azure Container Registry&#39;
-    azureSubscriptionEndpoint: ${{ parameters.serviceConnection }}
-    azureContainerRegistry: ${{ parameters.containerRegistry }}
-    command: &#39;Push an image&#39;
-    imageName: &#39;${{ parameters.imageRepository }}:latest&#39;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SetLatestSuffixTag</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Set</span><span class="nv"> </span><span class="s">latest</span><span class="nv"> </span><span class="s">suffix,</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">tests</span><span class="nv"> </span><span class="s">succeed."</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">eq(variables['testsPassed'], true)</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inline</span>
+<span class="w">    </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">      </span><span class="no">docker tag ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:${{ parameters.imageTag }} ${{ parameters.containerRegistry }}/${{ parameters.imageRepository }}:latest</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Docker@1</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pushSuccessfulDockerImageSha</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Pushes</span><span class="nv"> </span><span class="s">successful</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">via</span><span class="nv"> </span><span class="s">Docker'</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eq(variables['testsPassed'], true)</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">containerregistrytype</span><span class="p">:</span><span class="w"> </span><span class="s">'Azure</span><span class="nv"> </span><span class="s">Container</span><span class="nv"> </span><span class="s">Registry'</span>
+<span class="w">    </span><span class="nt">azureSubscriptionEndpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.serviceConnection }}</span>
+<span class="w">    </span><span class="nt">azureContainerRegistry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.containerRegistry }}</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">'Push</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">image'</span>
+<span class="w">    </span><span class="nt">imageName</span><span class="p">:</span><span class="w"> </span><span class="s">'${{</span><span class="nv"> </span><span class="s">parameters.imageRepository</span><span class="nv"> </span><span class="s">}}:${{</span><span class="nv"> </span><span class="s">parameters.imageTag</span><span class="nv"> </span><span class="s">}}'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Docker@1</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pushSuccessfulDockerImageLatest</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Pushes</span><span class="nv"> </span><span class="s">successful</span><span class="nv"> </span><span class="s">image</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">latest'</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eq(variables['testsPassed'], true)</span>
+<span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">containerregistrytype</span><span class="p">:</span><span class="w"> </span><span class="s">'Azure</span><span class="nv"> </span><span class="s">Container</span><span class="nv"> </span><span class="s">Registry'</span>
+<span class="w">    </span><span class="nt">azureSubscriptionEndpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.serviceConnection }}</span>
+<span class="w">    </span><span class="nt">azureContainerRegistry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ parameters.containerRegistry }}</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">'Push</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">image'</span>
+<span class="w">    </span><span class="nt">imageName</span><span class="p">:</span><span class="w"> </span><span class="s">'${{</span><span class="nv"> </span><span class="s">parameters.imageRepository</span><span class="nv"> </span><span class="s">}}:latest'</span>
 </code></pre></div>
 <!-- markdownlint-enable MD013 -->
 

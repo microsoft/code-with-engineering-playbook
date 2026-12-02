@@ -6563,9 +6563,9 @@ An example of this is a Azure DevOps Pipeline that uses a Service Connection to 
 <span class="nt">steps</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AzureCLI@2</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Production</span><span class="nv"> </span><span class="s">Service</span><span class="nv"> </span><span class="s">Connection&#39;</span>
-<span class="w">    </span><span class="nt">scriptType</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;pscore&#39;</span>
-<span class="w">    </span><span class="nt">scriptLocation</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;inlineScript&#39;</span>
+<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">'Production</span><span class="nv"> </span><span class="s">Service</span><span class="nv"> </span><span class="s">Connection'</span>
+<span class="w">    </span><span class="nt">scriptType</span><span class="p">:</span><span class="w"> </span><span class="s">'pscore'</span>
+<span class="w">    </span><span class="nt">scriptLocation</span><span class="p">:</span><span class="w"> </span><span class="s">'inlineScript'</span>
 <span class="w">    </span><span class="nt">inlineScript</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">$resources = az resource list</span>
 <span class="w">      </span><span class="no">foreach ($resource in $resources) {</span>

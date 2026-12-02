@@ -6540,60 +6540,60 @@ process.</p>
 <ol>
 <li>
 <p>Trigger to run on ipynb files:</p>
-<div class="highlight"><pre><span></span><code>trigger:
-  paths:
-  include:
-    - &#39;*.ipynb&#39;
-    - &#39;**/*.ipynb&#39;
+<div class="highlight"><pre><span></span><code><span class="nt">trigger</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">paths</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'*.ipynb'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'**/*.ipynb'</span>
 </code></pre></div>
 </li>
 <li>
 <p>Select the pool as Linux:</p>
-<div class="highlight"><pre><span></span><code>pool:
-  vmImage: ubuntu-latest
+<div class="highlight"><pre><span></span><code><span class="nt">pool</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vmImage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
 </code></pre></div>
 </li>
 <li>
 <p>Set the directory where we want to store the scripts:</p>
-<div class="highlight"><pre><span></span><code>variables:
-  REPO_URL: # Azure DevOps URL in the format: dev.azure.com/&lt;Organization&gt;/&lt;Project&gt;/_git/&lt;RepoName&gt;
+<div class="highlight"><pre><span></span><code><span class="nt">variables</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">REPO_URL</span><span class="p">:</span><span class="w"> </span><span class="c1"># Azure DevOps URL in the format: dev.azure.com/&lt;Organization&gt;/&lt;Project&gt;/_git/&lt;RepoName&gt;</span>
 </code></pre></div>
 </li>
 <li>
 <p>Now we will start the core of the pipeline:
     1. Upgrade pip</p>
-<div class="highlight"><pre><span></span><code>- script: |
-    python -m pip install --upgrade pip
-  displayName: &#39;Upgrade pip&#39;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">python -m pip install --upgrade pip</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Upgrade</span><span class="nv"> </span><span class="s">pip'</span>
 </code></pre></div>
 <p>1. Install <code>nbconvert</code> and <code>ipython</code>:</p>
-<div class="highlight"><pre><span></span><code>- script: |
-    pip install nbconvert ipython
-  displayName: &#39;install nbconvert &amp; ipython&#39;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">pip install nbconvert ipython</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'install</span><span class="nv"> </span><span class="s">nbconvert</span><span class="nv"> </span><span class="s">&amp;</span><span class="nv"> </span><span class="s">ipython'</span>
 </code></pre></div>
 <p>1. Install <code>pandoc</code>:</p>
-<div class="highlight"><pre><span></span><code>- script: |
-    sudo apt install -y pandoc
-  displayName: &quot;Install pandoc&quot;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">sudo apt install -y pandoc</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Install</span><span class="nv"> </span><span class="s">pandoc"</span>
 </code></pre></div>
 <p>1. Find the notebook files (<code>ipynb</code>) in the last commit to the repo and convert it to scripts (<code>py</code>):</p>
-<div class="highlight"><pre><span></span><code>- task: Bash@3
-    inputs:
-      targetType: &#39;inline&#39;
-      script: |
-        IPYNB_PATH=($(git diff-tree --no-commit-id --name-only -r $(Build.SourceVersion) | grep &#39;[.]ipynb$&#39;))
-        echo $IPYNB_PATH
-        [ -z &quot;$IPYNB_PATH&quot; ] &amp;&amp; echo &quot;Nothing to convert&quot; || jupyter nbconvert --to script $IPYNB_PATH
-    displayName: &quot;Convert Notebook to script&quot;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bash@3</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">inputs</span><span class="p p-Indicator">:</span>
+<span class="w">      </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'inline'</span>
+<span class="w">      </span><span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">        </span><span class="no">IPYNB_PATH=($(git diff-tree --no-commit-id --name-only -r $(Build.SourceVersion) | grep '[.]ipynb$'))</span>
+<span class="w">        </span><span class="no">echo $IPYNB_PATH</span>
+<span class="w">        </span><span class="no">[ -z "$IPYNB_PATH" ] &amp;&amp; echo "Nothing to convert" || jupyter nbconvert --to script $IPYNB_PATH</span>
+<span class="w">  </span><span class="w w-Error">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Convert</span><span class="nv"> </span><span class="s">Notebook</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">script"</span>
 </code></pre></div>
 <p>1. Commit these changes to the repository:</p>
-<div class="highlight"><pre><span></span><code>- bash: |
-    git config --global user.email &quot;build@dev.azure.com&quot;
-    git config --global user.name &quot;build&quot;
-    git add .
-    git commit -m &#39;Convert Jupyter notebooks&#39; || echo &quot;No changes to commit&quot; &amp;&amp; NO_CHANGES=1
-    [ -z &quot;$NO_CHANGES&quot; ] || git push https://$(System.AccessToken)@$(REPO_URL) HEAD:$(Build.SourceBranchName)
-  displayName: &quot;Commit notebook to repository&quot;
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">bash</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">git config --global user.email "build@dev.azure.com"</span>
+<span class="w">    </span><span class="no">git config --global user.name "build"</span>
+<span class="w">    </span><span class="no">git add .</span>
+<span class="w">    </span><span class="no">git commit -m 'Convert Jupyter notebooks' || echo "No changes to commit" &amp;&amp; NO_CHANGES=1</span>
+<span class="w">    </span><span class="no">[ -z "$NO_CHANGES" ] || git push https://$(System.AccessToken)@$(REPO_URL) HEAD:$(Build.SourceBranchName)</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Commit</span><span class="nv"> </span><span class="s">notebook</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">repository"</span>
 </code></pre></div>
 </li>
 </ol>

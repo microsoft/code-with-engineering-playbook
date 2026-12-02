@@ -6866,10 +6866,10 @@ you can either use linters aggregator as we do with <a href="https://github.com/
 <span class="nt">on</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">push</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">paths</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;**/*.md&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"**/*.md"</span>
 <span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">paths</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;**/*.md&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"**/*.md"</span>
 
 <span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">lint</span><span class="p">:</span>
@@ -6885,7 +6885,7 @@ you can either use linters aggregator as we do with <a href="https://github.com/
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run Markdownlint</span>
 <span class="w">      </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">        </span><span class="no">npm i -g markdownlint-cli</span>
-<span class="w">        </span><span class="no">markdownlint &quot;**/*.md&quot; --ignore node_modules</span>
+<span class="w">        </span><span class="no">markdownlint "**/*.md" --ignore node_modules</span>
 </code></pre></div>
 <h3 id="checking-links">Checking Links</h3>
 <p>To automate link check in your markdown files add <code>lycheeverse/lychee-action</code> action to your validation pipeline:</p>

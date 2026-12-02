@@ -6613,7 +6613,7 @@ ITelemetryProcessor processes the telemetry information before it is sent to App
 <span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">requestTelemetry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">telemetry</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">TraceTelemetry</span><span class="p">;</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">requestTelemetry</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
 <span class="w">            </span><span class="err">#</span><span class="w"> </span><span class="n">redact</span><span class="w"> </span><span class="n">emails</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="n">parameter</span>
-<span class="w">            </span><span class="n">requestTelemetry</span><span class="p">.</span><span class="n">Message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regex</span><span class="p">.</span><span class="n">Replace</span><span class="p">(</span><span class="n">requestTelemetry</span><span class="p">.</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;[^@\s]+@[^@\s]+\.[^@\s]+&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[email removed]&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">requestTelemetry</span><span class="p">.</span><span class="n">Message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regex</span><span class="p">.</span><span class="n">Replace</span><span class="p">(</span><span class="n">requestTelemetry</span><span class="p">.</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="s">@"[^@\s]+@[^@\s]+\.[^@\s]+"</span><span class="p">,</span><span class="w"> </span><span class="s">"[email removed]"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -6637,15 +6637,15 @@ Elastic Stack, for example, can handle PII redaction using the 'ruby' filter plu
 
 <span class="n">filter</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">ruby</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">code</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;require &quot;open3&quot;</span>
-<span class="s1">             message = event.get(&quot;message&quot;)</span>
+<span class="w">    </span><span class="n">code</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'require "open3"</span>
+<span class="s1">             message = event.get("message")</span>
 <span class="s1">             # Call a python script triggering Presidio analyzer and anonymizer, and printing the result.</span>
-<span class="s1">             cmd =  &quot;python /path/to/presidio/anonymization/script.py </span><span class="se">\&quot;</span><span class="si">#{</span><span class="n">message</span><span class="si">}</span><span class="se">\&quot;</span><span class="s1">&quot;</span>
-<span class="s1">             # Fetch the script&#39;</span><span class="n">s</span><span class="w"> </span><span class="n">stdout</span>
+<span class="s1">             cmd =  "python /path/to/presidio/anonymization/script.py </span><span class="se">\"</span><span class="si">#{</span><span class="n">message</span><span class="si">}</span><span class="se">\"</span><span class="s1">"</span>
+<span class="s1">             # Fetch the script'</span><span class="n">s</span><span class="w"> </span><span class="n">stdout</span>
 <span class="w">             </span><span class="n">stdin</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="p">,</span><span class="w"> </span><span class="n">stderr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">Open3</span><span class="o">.</span><span class="n">popen3</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
 <span class="w">             </span><span class="c1"># Override message with the anonymized text.</span>
-<span class="w">             </span><span class="n">event</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;message&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="o">.</span><span class="n">read</span><span class="p">)</span>
-<span class="w">             </span><span class="n">filter_matched</span><span class="p">(</span><span class="n">event</span><span class="p">)</span><span class="s1">&#39;</span>
+<span class="w">             </span><span class="n">event</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="o">.</span><span class="n">read</span><span class="p">)</span>
+<span class="w">             </span><span class="n">filter_matched</span><span class="p">(</span><span class="n">event</span><span class="p">)</span><span class="s1">'</span>
 <span class="s1">   }</span>
 <span class="s1">}</span>
 

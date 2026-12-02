@@ -6626,7 +6626,7 @@
 <p><code>utils.py</code></p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_data</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;ID&#39;</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">'ID'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">df</span>
     <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div>
@@ -6642,29 +6642,29 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
 
 
-<span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;utils.os.path.isfile&#39;</span><span class="p">)</span>
-<span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;utils.pd.read_csv&#39;</span><span class="p">)</span>
+<span class="nd">@patch</span><span class="p">(</span><span class="s1">'utils.os.path.isfile'</span><span class="p">)</span>
+<span class="nd">@patch</span><span class="p">(</span><span class="s1">'utils.pd.read_csv'</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_load_data_calls_read_csv_if_exists</span><span class="p">(</span><span class="n">mock_isfile</span><span class="p">,</span> <span class="n">mock_read_csv</span><span class="p">):</span>
     <span class="c1"># arrange</span>
     <span class="c1"># always return true for isfile</span>
     <span class="n">utils</span><span class="o">.</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="s1">&#39;file.csv&#39;</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="s1">'file.csv'</span>
 
     <span class="c1"># act</span>
     <span class="n">_</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
 
     <span class="c1"># assert</span>
     <span class="c1"># check that read_csv is called with the correct parameters</span>
-    <span class="n">utils</span><span class="o">.</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="o">.</span><span class="n">assert_called_once_with</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;ID&#39;</span><span class="p">)</span>
+    <span class="n">utils</span><span class="o">.</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="o">.</span><span class="n">assert_called_once_with</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">'ID'</span><span class="p">)</span>
 </code></pre></div>
 <p>Similarly, we can verify that it's called 0 or multiple times. In the example below where we verify that it's not called if the file doesn't exist</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;utils.os.path.isfile&#39;</span><span class="p">)</span>
-<span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;utils.pd.read_csv&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="nd">@patch</span><span class="p">(</span><span class="s1">'utils.os.path.isfile'</span><span class="p">)</span>
+<span class="nd">@patch</span><span class="p">(</span><span class="s1">'utils.pd.read_csv'</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_load_data_does_not_call_read_csv_if_not_exists</span><span class="p">(</span><span class="n">mock_isfile</span><span class="p">,</span> <span class="n">mock_read_csv</span><span class="p">):</span>
     <span class="c1"># arrange</span>
-    <span class="c1"># file doesn&#39;t exist</span>
+    <span class="c1"># file doesn't exist</span>
     <span class="n">utils</span><span class="o">.</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="s1">&#39;file.csv&#39;</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="s1">'file.csv'</span>
 
     <span class="c1"># act</span>
     <span class="n">_</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
@@ -6684,15 +6684,15 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">house_features_json</span><span class="p">():</span>
-  <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;area&#39;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="mi">2500</span><span class="p">,</span> <span class="s1">&#39;rooms&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+  <span class="k">return</span> <span class="p">{</span><span class="s1">'area'</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">:</span> <span class="mi">2500</span><span class="p">,</span> <span class="s1">'rooms'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_clean_features_cleans_nan_values</span><span class="p">(</span><span class="n">house_features_json</span><span class="p">):</span>
   <span class="n">cleaned_features</span> <span class="o">=</span> <span class="n">clean_features</span><span class="p">(</span><span class="n">house_features_json</span><span class="p">)</span>
-  <span class="k">assert</span> <span class="n">cleaned_features</span><span class="p">[</span><span class="s1">&#39;rooms&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+  <span class="k">assert</span> <span class="n">cleaned_features</span><span class="p">[</span><span class="s1">'rooms'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_extract_features_extracts_price_per_area</span><span class="p">(</span><span class="n">house_features_json</span><span class="p">):</span>
   <span class="n">extracted_features</span> <span class="o">=</span> <span class="n">extract_features</span><span class="p">(</span><span class="n">house_features_json</span><span class="p">)</span>
-  <span class="k">assert</span> <span class="n">extracted_features</span><span class="p">[</span><span class="s1">&#39;price_per_area&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">100</span>
+  <span class="k">assert</span> <span class="n">extracted_features</span><span class="p">[</span><span class="s1">'price_per_area'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">100</span>
 </code></pre></div>
 <h2 id="transforming-data">Transforming Data</h2>
 <p>For cleaning and transforming data, test fixed input and output, but try to limit each test to one verification.</p>
@@ -6720,7 +6720,7 @@
   <span class="k">assert</span> <span class="n">resized_image</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
 </code></pre></div>
 <p>To test different inputs and expected outputs automatically, use parametrize</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">&#39;orig_height, orig_width, expected_height, expected_width&#39;</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'orig_height, orig_width, expected_height, expected_width'</span><span class="p">,</span>
                          <span class="p">[</span>
                              <span class="c1"># smaller than target</span>
                              <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
@@ -6749,7 +6749,7 @@
     <span class="c1"># this might take a while</span>
 </code></pre></div>
 <p>Run all tests that are not marked <code>longrunning</code></p>
-<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>-v<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not longrunning&quot;</span>
+<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>-v<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not longrunning"</span>
 </code></pre></div>
 <h3 id="basic-unit-tests-for-ml-models">Basic Unit Tests for ML Models</h3>
 <p>ML unit tests are not intended to check the accuracy or performance of a model. Unit tests for an ML model is for code quality checks - for example:</p>

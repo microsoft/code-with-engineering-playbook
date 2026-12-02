@@ -6543,29 +6543,29 @@
 <p>Doc comments won't be included by the compiler in the final executable, as with single and multi-line comments.</p>
 <p>Example of a doc comment in C# (from Deserialize method in <a href="https://github.com/dotnet/runtime/blob/main/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/JsonSerializer.Read.String.cs">System.Text.Json.JsonSerializer</a>):</p>
 <div class="highlight"><pre><span></span><code><span class="c1">/// &lt;summary&gt;</span>
-<span class="c1">/// Parse the text representing a single JSON value into a &lt;typeparamref name=&quot;TValue&quot;/&gt;.</span>
+<span class="c1">/// Parse the text representing a single JSON value into a &lt;typeparamref name="TValue"/&gt;.</span>
 <span class="c1">/// &lt;/summary&gt;</span>
-<span class="c1">/// &lt;returns&gt;A &lt;typeparamref name=&quot;TValue&quot;/&gt; representation of the JSON value.&lt;/returns&gt;</span>
-<span class="c1">/// &lt;param name=&quot;json&quot;&gt;JSON text to parse.&lt;/param&gt;</span>
-<span class="c1">/// &lt;param name=&quot;options&quot;&gt;Options to control the behavior during parsing.&lt;/param&gt;</span>
-<span class="c1">/// &lt;exception cref=&quot;System.ArgumentNullException&quot;&gt;</span>
-<span class="c1">/// &lt;paramref name=&quot;json&quot;/&gt; is &lt;see langword=&quot;null&quot;/&gt;.</span>
+<span class="c1">/// &lt;returns&gt;A &lt;typeparamref name="TValue"/&gt; representation of the JSON value.&lt;/returns&gt;</span>
+<span class="c1">/// &lt;param name="json"&gt;JSON text to parse.&lt;/param&gt;</span>
+<span class="c1">/// &lt;param name="options"&gt;Options to control the behavior during parsing.&lt;/param&gt;</span>
+<span class="c1">/// &lt;exception cref="System.ArgumentNullException"&gt;</span>
+<span class="c1">/// &lt;paramref name="json"/&gt; is &lt;see langword="null"/&gt;.</span>
 <span class="c1">/// &lt;/exception&gt;</span>
-<span class="c1">/// &lt;exception cref=&quot;JsonException&quot;&gt;</span>
+<span class="c1">/// &lt;exception cref="JsonException"&gt;</span>
 <span class="c1">/// The JSON is invalid.</span>
 <span class="c1">///</span>
 <span class="c1">/// -or-</span>
 <span class="c1">///</span>
-<span class="c1">/// &lt;typeparamref name=&quot;TValue&quot; /&gt; is not compatible with the JSON.</span>
+<span class="c1">/// &lt;typeparamref name="TValue" /&gt; is not compatible with the JSON.</span>
 <span class="c1">///</span>
 <span class="c1">/// -or-</span>
 <span class="c1">///</span>
 <span class="c1">/// There is remaining data in the string beyond a single JSON value.&lt;/exception&gt;</span>
-<span class="c1">/// &lt;exception cref=&quot;NotSupportedException&quot;&gt;</span>
-<span class="c1">/// There is no compatible &lt;see cref=&quot;System.Text.Json.Serialization.JsonConverter&quot;/&gt;</span>
-<span class="c1">/// for &lt;typeparamref name=&quot;TValue&quot;/&gt; or its serializable members.</span>
+<span class="c1">/// &lt;exception cref="NotSupportedException"&gt;</span>
+<span class="c1">/// There is no compatible &lt;see cref="System.Text.Json.Serialization.JsonConverter"/&gt;</span>
+<span class="c1">/// for &lt;typeparamref name="TValue"/&gt; or its serializable members.</span>
 <span class="c1">/// &lt;/exception&gt;</span>
-<span class="c1">/// &lt;remarks&gt;Using a &lt;see cref=&quot;string&quot;/&gt; is not as efficient as using the</span>
+<span class="c1">/// &lt;remarks&gt;Using a &lt;see cref="string"/&gt; is not as efficient as using the</span>
 <span class="c1">/// UTF-8 methods since the implementation natively uses UTF-8.</span>
 <span class="c1">/// &lt;/remarks&gt;</span>
 <span class="na">[RequiresUnreferencedCode(SerializationUnreferencedCodeMessage)]</span>

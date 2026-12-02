@@ -6698,31 +6698,31 @@ This strategy allows projects to evolve at their own pace, without forcing all p
 1. git tags for the releases from different types of branches
 2. Any plugins required, list of supported plugins can be found <a href="https://semantic-release.gitbook.io/semantic-release/extending/plugins-list">here</a>. In this file <em>semantic-release-monorepo</em> plugin is extended.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;ci&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;repositoryUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;your repository url&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;branches&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="s2">&quot;master&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ci"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"repositoryUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your repository url"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"branches"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"master"</span><span class="p">,</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;feature/*&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;prerelease&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;beta-${name.replace(/\\//g, &#39;-&#39;).replace(/_/g, &#39;-&#39;)}&quot;</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"feature/*"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"prerelease"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beta-${name.replace(/\\//g, '-').replace(/_/g, '-')}"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;[a-zA-Z0-9_]+/[a-zA-Z0-9-_]+&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;prerelease&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dev-${name.replace(/\\//g, &#39;-&#39;).replace(/_/g, &#39;--&#39;)}&quot;</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[a-zA-Z0-9_]+/[a-zA-Z0-9-_]+"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"prerelease"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev-${name.replace(/\\//g, '-').replace(/_/g, '--')}"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;plugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="s2">&quot;@semantic-release/commit-analyzer&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">&quot;@semantic-release/release-notes-generator&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"plugins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"@semantic-release/commit-analyzer"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"@semantic-release/release-notes-generator"</span><span class="p">,</span>
 <span class="w">      </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;@semantic-release/exec&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"@semantic-release/exec"</span><span class="p">,</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;verifyReleaseCmd&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;echo ${nextRelease.name} &gt; .VERSION&quot;</span>
+<span class="w">          </span><span class="nt">"verifyReleaseCmd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo ${nextRelease.name} &gt; .VERSION"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="s2">&quot;semantic-release-ado&quot;</span>
+<span class="w">      </span><span class="s2">"semantic-release-ado"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;extends&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;semantic-release-monorepo&quot;</span>
+<span class="w">    </span><span class="nt">"extends"</span><span class="p">:</span><span class="w"> </span><span class="s2">"semantic-release-monorepo"</span>
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
 <h2 id="resources">Resources</h2>

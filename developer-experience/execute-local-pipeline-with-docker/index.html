@@ -6604,24 +6604,24 @@ RUN<span class="w"> </span>dotnet<span class="w"> </span>publish<span class="w">
 FROM<span class="w"> </span>mcr.microsoft.com/dotnet/aspnet:5.0
 WORKDIR<span class="w"> </span>/app
 COPY<span class="w"> </span>--from<span class="o">=</span>build<span class="w"> </span>/app/out<span class="w"> </span>.
-ENTRYPOINT<span class="w"> </span><span class="o">[</span><span class="s2">&quot;dotnet&quot;</span>,<span class="w"> </span><span class="s2">&quot;SampleNetApi.dll&quot;</span><span class="o">]</span>
+ENTRYPOINT<span class="w"> </span><span class="o">[</span><span class="s2">"dotnet"</span>,<span class="w"> </span><span class="s2">"SampleNetApi.dll"</span><span class="o">]</span>
 </code></pre></div>
 <p>This script restores all dependencies, builds and runs tests. The dotnet app includes <code>stylecop</code> which fails the build in case of linting issues.</p>
 <p>Next we will also create a dockerfile to perform an end-to-end test. Usually this will look like a set of scripts, or a dedicated app which performs actual HTTP calls to a running application.
 For the sake of simplicity the dockerfile itself will run a simple curl command:</p>
 <div class="highlight"><pre><span></span><code>FROM<span class="w"> </span>alpine:3.7
 RUN<span class="w"> </span>apk<span class="w"> </span>--no-cache<span class="w"> </span>add<span class="w"> </span>curl
-ENTRYPOINT<span class="w"> </span><span class="o">[</span><span class="s2">&quot;curl&quot;</span>,<span class="s2">&quot;0.0.0.0:8080/weatherforecast&quot;</span><span class="o">]</span>
+ENTRYPOINT<span class="w"> </span><span class="o">[</span><span class="s2">"curl"</span>,<span class="s2">"0.0.0.0:8080/weatherforecast"</span><span class="o">]</span>
 </code></pre></div>
 <p>Now we are ready to combine both of the dockerfiles in a docker-compose script:</p>
-<div class="highlight"><pre><span></span><code>version:<span class="w"> </span><span class="s1">&#39;3&#39;</span>
+<div class="highlight"><pre><span></span><code>version:<span class="w"> </span><span class="s1">'3'</span>
 services:
 <span class="w">  </span>app:
 <span class="w">    </span>image:<span class="w"> </span>app:0.01
 <span class="w">    </span>build:
 <span class="w">      </span>context:<span class="w"> </span>.
 <span class="w">    </span>ports:
-<span class="w">      </span>-<span class="w"> </span><span class="s2">&quot;8080:80&quot;</span>
+<span class="w">      </span>-<span class="w"> </span><span class="s2">"8080:80"</span>
 <span class="w">  </span>e2e:
 <span class="w">    </span>image:<span class="w"> </span>e2e:0.01
 <span class="w">    </span>build:
@@ -6642,12 +6642,12 @@ The next step would be make your CI run the docker-compose script.</p>
 -<span class="w"> </span>master
 
 pool:
-<span class="w">  </span>vmImage:<span class="w"> </span><span class="s1">&#39;ubuntu-latest&#39;</span>
+<span class="w">  </span>vmImage:<span class="w"> </span><span class="s1">'ubuntu-latest'</span>
 
 variables:
-<span class="w">  </span>solution:<span class="w"> </span><span class="s1">&#39;**/*.sln&#39;</span>
-<span class="w">  </span>buildPlatform:<span class="w"> </span><span class="s1">&#39;Any CPU&#39;</span>
-<span class="w">  </span>buildConfiguration:<span class="w"> </span><span class="s1">&#39;Release&#39;</span>
+<span class="w">  </span>solution:<span class="w"> </span><span class="s1">'**/*.sln'</span>
+<span class="w">  </span>buildPlatform:<span class="w"> </span><span class="s1">'Any CPU'</span>
+<span class="w">  </span>buildConfiguration:<span class="w"> </span><span class="s1">'Release'</span>
 
 steps:
 -<span class="w"> </span>task:<span class="w"> </span>DockerCompose@0
@@ -6657,7 +6657,7 @@ steps:
 <span class="w">    </span>dockerComposeFile:<span class="w"> </span>docker-compose.yml
 -<span class="w"> </span>script:<span class="w"> </span>dotnet<span class="w"> </span>restore<span class="w"> </span>SampleApp
 -<span class="w"> </span>script:<span class="w"> </span>dotnet<span class="w"> </span>build<span class="w"> </span>--configuration<span class="w"> </span><span class="k">$(</span>buildConfiguration<span class="k">)</span><span class="w"> </span>SampleApp
-<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">&#39;dotnet build $(buildConfiguration)&#39;</span>
+<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">'dotnet build $(buildConfiguration)'</span>
 </code></pre></div>
 <p>In this script the first step is docker-compose, which uses the same file we created the previous steps.
 The next steps, do the same using scripts, and are here for comparison.

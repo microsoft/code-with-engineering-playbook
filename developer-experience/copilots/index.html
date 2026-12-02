@@ -6703,10 +6703,10 @@
 </code></pre></div>
 <p>Because most Git tooling expects <code>Co-authored-by</code> trailers to be formatted as email addresses, you should use a different trailer key to avoid confusion and to distinguish authorship from assistance.</p>
 <p>Trailers can be added manually at the end of a commit message, or by using the <code>git commit</code> command with the <code>--trailer</code> option:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Implement feature&quot;</span><span class="w"> </span>--trailer<span class="w"> </span><span class="s2">&quot;Assistant-model: GPT-4o&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Implement feature"</span><span class="w"> </span>--trailer<span class="w"> </span><span class="s2">"Assistant-model: GPT-4o"</span>
 </code></pre></div>
 <p>Trailers can be displayed using the <a href="https://git-scm.com/docs/pretty-formats#Documentation/pretty-formats.txt-trailersoptions">pretty formats</a> option to <code>git log</code> command. For example, for a formatted history showing the hash, author name, and assistant models used for each commit:
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--color<span class="w"> </span>--pretty<span class="o">=</span>format:<span class="s2">&quot;%C(yellow)%h%C(reset) %C(blue)%an%C(reset) [%C(magenta)%(trailers:key=Assistant-model,valueonly=true,separator=%x2C)%C(reset)] %s%C(bold cyan)%d%C(reset)&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--color<span class="w"> </span>--pretty<span class="o">=</span>format:<span class="s2">"%C(yellow)%h%C(reset) %C(blue)%an%C(reset) [%C(magenta)%(trailers:key=Assistant-model,valueonly=true,separator=%x2C)%C(reset)] %s%C(bold cyan)%d%C(reset)"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>2100e6c Author [GPT-4.1,Claude Sonnet 4] Test commit 4 (HEAD -&gt; work-item-8)
 7120221 Author [GPT-4.1] Test commit 3

@@ -6526,17 +6526,17 @@ Azurite<span class="w"> </span>Queue<span class="w"> </span>service<span class="
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span><span class="m">10000</span>:10000<span class="w"> </span>mcr.microsoft.com/azure-storage/azurite<span class="w"> </span>azurite-blob<span class="w"> </span>--blobHost<span class="w"> </span><span class="m">0</span>.0.0.0
 </code></pre></div>
 <p>Docker Compose is another option and can run the same docker image using the <code>docker-compose.yml</code> file below.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.4&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'3.4'</span>
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">azurite</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mcr.microsoft.com/azure-storage/azurite</span>
 <span class="w">    </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azurite</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./cert/azurite:/data</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;azurite-blob</span><span class="nv"> </span><span class="s">--blobHost</span><span class="nv"> </span><span class="s">0.0.0.0</span><span class="nv"> </span><span class="s">-l</span><span class="nv"> </span><span class="s">/data</span><span class="nv"> </span><span class="s">--cert</span><span class="nv"> </span><span class="s">/data/127.0.0.1.pem</span><span class="nv"> </span><span class="s">--key</span><span class="nv"> </span><span class="s">/data/127.0.0.1-key.pem</span><span class="nv"> </span><span class="s">--oauth</span><span class="nv"> </span><span class="s">basic&quot;</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">"azurite-blob</span><span class="nv"> </span><span class="s">--blobHost</span><span class="nv"> </span><span class="s">0.0.0.0</span><span class="nv"> </span><span class="s">-l</span><span class="nv"> </span><span class="s">/data</span><span class="nv"> </span><span class="s">--cert</span><span class="nv"> </span><span class="s">/data/127.0.0.1.pem</span><span class="nv"> </span><span class="s">--key</span><span class="nv"> </span><span class="s">/data/127.0.0.1-key.pem</span><span class="nv"> </span><span class="s">--oauth</span><span class="nv"> </span><span class="s">basic"</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;10000:10000&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;10001:10001&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"10000:10000"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"10001:10001"</span>
 </code></pre></div>
 <h2 id="2-run-tests-on-your-local-machine">2. Run Tests on Your Local Machine</h2>
 <p>Python 3.8.7 is used for this, but it should be fine on other 3.x versions as well.</p>
@@ -6574,13 +6574,13 @@ azurite<span class="w"> </span>--silent<span class="w"> </span>--location<span c
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">pytest_generate_tests</span><span class="p">(</span><span class="n">metafunc</span><span class="p">):</span>
-   <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;STORAGE_CONNECTION_STRING&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;&#39;</span>
-   <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">&#39;STORAGE_CONTAINER&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;test-container&#39;</span>
+   <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'STORAGE_CONNECTION_STRING'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;'</span>
+   <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'STORAGE_CONTAINER'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'test-container'</span>
 
    <span class="c1"># Crete container for Azurite for the first run</span>
-   <span class="n">blob_service_client</span> <span class="o">=</span> <span class="n">BlobServiceClient</span><span class="o">.</span><span class="n">from_connection_string</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;STORAGE_CONNECTION_STRING&quot;</span><span class="p">))</span>
+   <span class="n">blob_service_client</span> <span class="o">=</span> <span class="n">BlobServiceClient</span><span class="o">.</span><span class="n">from_connection_string</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"STORAGE_CONNECTION_STRING"</span><span class="p">))</span>
    <span class="k">try</span><span class="p">:</span>
-      <span class="n">blob_service_client</span><span class="o">.</span><span class="n">create_container</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;STORAGE_CONTAINER&quot;</span><span class="p">))</span>
+      <span class="n">blob_service_client</span><span class="o">.</span><span class="n">create_container</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"STORAGE_CONTAINER"</span><span class="p">))</span>
    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
       <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 </code></pre></div>
@@ -6605,34 +6605,34 @@ azurite<span class="w"> </span>--silent<span class="w"> </span>--location<span c
 
 steps:
 -<span class="w"> </span>task:<span class="w"> </span>UsePythonVersion@0
-<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">&#39;Use Python 3.7&#39;</span>
+<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">'Use Python 3.7'</span>
 <span class="w">  </span>inputs:
 <span class="w">    </span>versionSpec:<span class="w"> </span><span class="m">3</span>.7
 
 -<span class="w"> </span>bash:<span class="w"> </span><span class="p">|</span>
 <span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements_tests.txt
-<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">&#39;Setup requirements for tests&#39;</span>
+<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">'Setup requirements for tests'</span>
 
 -<span class="w"> </span>bash:<span class="w"> </span><span class="p">|</span>
 <span class="w">    </span>sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>azurite
 <span class="w">    </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>azurite
 <span class="w">    </span>sudo<span class="w"> </span>azurite<span class="w"> </span>--silent<span class="w"> </span>--location<span class="w"> </span>azurite<span class="w"> </span>--debug<span class="w"> </span>azurite<span class="se">\d</span>ebug.log<span class="w"> </span><span class="p">&amp;</span>
-<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">&#39;Install and Run Azurite&#39;</span>
+<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">'Install and Run Azurite'</span>
 
 -<span class="w"> </span>bash:<span class="w"> </span><span class="p">|</span>
 <span class="w">    </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>--junit-xml<span class="o">=</span>unit_tests_report.xml<span class="w"> </span>--cov<span class="o">=</span>tests<span class="w"> </span>--cov-report<span class="o">=</span>html<span class="w"> </span>--cov-report<span class="o">=</span>xml<span class="w"> </span>./tests
-<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">&#39;Run Tests&#39;</span>
+<span class="w">  </span>displayName:<span class="w"> </span><span class="s1">'Run Tests'</span>
 
 -<span class="w"> </span>task:<span class="w"> </span>PublishCodeCoverageResults@1
 <span class="w">  </span>inputs:
 <span class="w">    </span>codeCoverageTool:<span class="w"> </span>Cobertura
-<span class="w">    </span>summaryFileLocation:<span class="w"> </span><span class="s1">&#39;$(System.DefaultWorkingDirectory)/**/coverage.xml&#39;</span>
-<span class="w">    </span>reportDirectory:<span class="w"> </span><span class="s1">&#39;$(System.DefaultWorkingDirectory)/**/htmlcov&#39;</span>
+<span class="w">    </span>summaryFileLocation:<span class="w"> </span><span class="s1">'$(System.DefaultWorkingDirectory)/**/coverage.xml'</span>
+<span class="w">    </span>reportDirectory:<span class="w"> </span><span class="s1">'$(System.DefaultWorkingDirectory)/**/htmlcov'</span>
 
 -<span class="w"> </span>task:<span class="w"> </span>PublishTestResults@2
 <span class="w">  </span>inputs:
-<span class="w">    </span>testResultsFormat:<span class="w"> </span><span class="s1">&#39;JUnit&#39;</span>
-<span class="w">    </span>testResultsFiles:<span class="w"> </span><span class="s1">&#39;**/*_tests_report.xml&#39;</span>
+<span class="w">    </span>testResultsFormat:<span class="w"> </span><span class="s1">'JUnit'</span>
+<span class="w">    </span>testResultsFiles:<span class="w"> </span><span class="s1">'**/*_tests_report.xml'</span>
 <span class="w">    </span>failTaskOnFailedTests:<span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
 <p>Once we set up our pipeline in Azure Pipelines, result will be like below</p>

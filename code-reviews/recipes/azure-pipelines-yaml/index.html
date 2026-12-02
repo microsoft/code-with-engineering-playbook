@@ -6678,12 +6678,12 @@
 <li>
 <p>When we assign variable like below it won't set during initialize time, it'll assign during runtime, then we can retrieve some errors based on when template runs.</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AzureWebApp@1</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Deploy</span><span class="nv"> </span><span class="s">Azure</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">$(webAppName)&#39;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Deploy</span><span class="nv"> </span><span class="s">Azure</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">$(webAppName)'</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;$(azureServiceConnectionId)&#39;</span>
-<span class="w">    </span><span class="nt">appName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;$(webAppName)&#39;</span>
+<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">'$(azureServiceConnectionId)'</span>
+<span class="w">    </span><span class="nt">appName</span><span class="p">:</span><span class="w"> </span><span class="s">'$(webAppName)'</span>
 <span class="w">    </span><span class="nt">package</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(Pipeline.Workspace)/drop/Application$(Build.BuildId).zip</span>
-<span class="w">    </span><span class="nt">startUpCommand</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;gunicorn</span><span class="nv"> </span><span class="s">--bind=0.0.0.0</span><span class="nv"> </span><span class="s">--workers=4</span><span class="nv"> </span><span class="s">app:app&#39;</span>
+<span class="w">    </span><span class="nt">startUpCommand</span><span class="p">:</span><span class="w"> </span><span class="s">'gunicorn</span><span class="nv"> </span><span class="s">--bind=0.0.0.0</span><span class="nv"> </span><span class="s">--workers=4</span><span class="nv"> </span><span class="s">app:app'</span>
 </code></pre></div>
 <p>Error:</p>
 <p><img alt="authorization issue due to initialize time" src="../images/authorization_issue_due_to_initialize_time.png" /></p>
@@ -6694,19 +6694,19 @@
 <span class="w">      </span><span class="nt">webAppName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ variables.webAppName  }}</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AzureWebApp@1</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Deploy</span><span class="nv"> </span><span class="s">Azure</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">:${{</span><span class="nv"> </span><span class="s">parameters.webAppName</span><span class="nv"> </span><span class="s">}}&#39;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Deploy</span><span class="nv"> </span><span class="s">Azure</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">App</span><span class="nv"> </span><span class="s">:${{</span><span class="nv"> </span><span class="s">parameters.webAppName</span><span class="nv"> </span><span class="s">}}'</span>
 <span class="w">  </span><span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;${{</span><span class="nv"> </span><span class="s">parameters.azureServiceConnectionId</span><span class="nv"> </span><span class="s">}}&#39;</span>
-<span class="w">    </span><span class="nt">appName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;${{</span><span class="nv"> </span><span class="s">parameters.webAppName</span><span class="nv"> </span><span class="s">}}&#39;</span>
+<span class="w">    </span><span class="nt">azureSubscription</span><span class="p">:</span><span class="w"> </span><span class="s">'${{</span><span class="nv"> </span><span class="s">parameters.azureServiceConnectionId</span><span class="nv"> </span><span class="s">}}'</span>
+<span class="w">    </span><span class="nt">appName</span><span class="p">:</span><span class="w"> </span><span class="s">'${{</span><span class="nv"> </span><span class="s">parameters.webAppName</span><span class="nv"> </span><span class="s">}}'</span>
 <span class="w">    </span><span class="nt">package</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(Pipeline.Workspace)/drop/Application$(Build.BuildId).zip</span>
-<span class="w">    </span><span class="nt">startUpCommand</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;gunicorn</span><span class="nv"> </span><span class="s">--bind=0.0.0.0</span><span class="nv"> </span><span class="s">--workers=4</span><span class="nv"> </span><span class="s">app:app&#39;</span>
+<span class="w">    </span><span class="nt">startUpCommand</span><span class="p">:</span><span class="w"> </span><span class="s">'gunicorn</span><span class="nv"> </span><span class="s">--bind=0.0.0.0</span><span class="nv"> </span><span class="s">--workers=4</span><span class="nv"> </span><span class="s">app:app'</span>
 </code></pre></div>
 </li>
 </ul>
 <ul>
 <li>
 <p>Use <code>issecret</code> for printing secrets for debugging</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;##vso[task.setvariable variable=token;issecret=true]</span><span class="si">${</span><span class="nv">token</span><span class="si">}</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"##vso[task.setvariable variable=token;issecret=true]</span><span class="si">${</span><span class="nv">token</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div>
 </li>
 </ul>

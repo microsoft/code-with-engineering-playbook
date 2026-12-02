@@ -6651,7 +6651,7 @@ size<span class="w"> </span><span class="m">4923023</span>
 <ul>
 <li>Indicate which files have to be considered as large files (or binary files). As an example, to consider all Photoshop files to be large:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>track<span class="w"> </span><span class="s2">&quot;*.psd&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>track<span class="w"> </span><span class="s2">"*.psd"</span>
 </code></pre></div>
 <p>There are more fine-grained ways to indicate files in a folder and more. See the <a href="https://github.com/git-lfs/git-lfs/tree/master/docs?utm_source=gitlfs_site&amp;utm_medium=docs_link&amp;utm_campaign=gitlfs">Git LFS Documentation</a>.</p>
 <p>With these commands a <code>.gitattribute</code> file is created which contains these settings and must be part of the repository.</p>
@@ -6663,7 +6663,7 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>git-lfs<span class="w
 </code></pre></div>
 <p>See the <a href="https://github.com/git-lfs/git-lfs/wiki/Installation">Git LFS installation instructions</a> for installation on other systems</p>
 <p>Track .mp4 files with Git LFS</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>track<span class="w"> </span><span class="s1">&#39;*.mp4&#39;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>track<span class="w"> </span><span class="s1">'*.mp4'</span>
 </code></pre></div>
 <p>Update the <code>.gitattributes</code> file listing the files and patterns to track</p>
 <div class="highlight"><pre><span></span><code>*.mp4<span class="w"> </span><span class="nv">filter</span><span class="o">=</span>lfs<span class="w"> </span><span class="nv">diff</span><span class="o">=</span>lfs<span class="w"> </span><span class="nv">merge</span><span class="o">=</span>lfs<span class="w"> </span>-text
@@ -6677,7 +6677,7 @@ docs/images/*<span class="w"> </span><span class="nv">filter</span><span class="
 </code></pre></div>
 <p>Download files to your working directory</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>pull
-git<span class="w"> </span>lfs<span class="w"> </span>pull<span class="w"> </span>--include<span class="o">=</span><span class="s2">&quot;path/to/file&quot;</span>
+git<span class="w"> </span>lfs<span class="w"> </span>pull<span class="w"> </span>--include<span class="o">=</span><span class="s2">"path/to/file"</span>
 </code></pre></div>
 <h2 id="vfs-for-git">VFS for Git</h2>
 <p>Imagine a large repository containing multiple projects, ex. one per feature. As a developer you may only be working on some features, and thus you don't want to download all the projects in the repo. By default, with Git however, cloning the repository means you will download <em>all</em> files/projects.</p>

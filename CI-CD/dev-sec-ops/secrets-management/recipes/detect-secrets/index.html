@@ -6565,20 +6565,20 @@ detect-secrets<span class="w"> </span>scan<span class="w"> </span>&gt;<span clas
 <span class="w">    </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1.4.0</span>
 <span class="w">    </span><span class="nt">hooks</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w">   </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">detect-secrets</span>
-<span class="w">        </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&#39;--baseline&#39;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&#39;.secrets.baseline&#39;</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'--baseline'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'.secrets.baseline'</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <h2 id="usage-in-ci-pipelines">Usage in CI Pipelines</h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># backup the list of known secrets</span>
 cp<span class="w"> </span>.secrets.baseline<span class="w"> </span>.secrets.new
 
 <span class="c1"># find all the secrets in the repository</span>
-detect-secrets<span class="w"> </span>scan<span class="w"> </span>--baseline<span class="w"> </span>.secrets.new<span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>!<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;.secrets.*&#39;</span><span class="w"> </span>!<span class="w"> </span>-path<span class="w"> </span><span class="s1">&#39;*/.git*&#39;</span><span class="k">)</span>
+detect-secrets<span class="w"> </span>scan<span class="w"> </span>--baseline<span class="w"> </span>.secrets.new<span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>!<span class="w"> </span>-name<span class="w"> </span><span class="s1">'.secrets.*'</span><span class="w"> </span>!<span class="w"> </span>-path<span class="w"> </span><span class="s1">'*/.git*'</span><span class="k">)</span>
 
 <span class="c1"># if there is any difference between the known and newly detected secrets, break the build</span>
-list_secrets<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.results | keys[] as $key | &quot;\($key),\(.[$key] | .[] | .hashed_secret)&quot;&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$1</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+list_secrets<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.results | keys[] as $key | "\($key),\(.[$key] | .[] | .hashed_secret)"'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="p">;</span><span class="w"> </span><span class="o">}</span>
 
 <span class="k">if</span><span class="w"> </span>!<span class="w"> </span>diff<span class="w"> </span>&lt;<span class="o">(</span>list_secrets<span class="w"> </span>.secrets.baseline<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>list_secrets<span class="w"> </span>.secrets.new<span class="o">)</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Detected new secrets in the repo&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Detected new secrets in the repo"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 <span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="k">fi</span>
 </code></pre></div>

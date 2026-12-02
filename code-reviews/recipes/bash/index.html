@@ -6804,25 +6804,25 @@ To use shell-format in vscode do the following:</p>
 <h2 id="build-validation">Build Validation</h2>
 <p>To automate this process in Azure DevOps you can add the following snippet to you <code>azure-pipelines.yaml</code> file. This will lint any scripts in the <code>./scripts/</code> folder.</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">bash</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">echo &quot;This checks for formatting and common bash errors. See wiki for error details and ignore options: https://github.com/koalaman/shellcheck/wiki/SC1000&quot;</span>
-<span class="w">    </span><span class="no">export scversion=&quot;stable&quot;</span>
-<span class="w">    </span><span class="no">wget -qO- &quot;https://github.com/koalaman/shellcheck/releases/download/${scversion?}/shellcheck-${scversion?}.linux.x86_64.tar.xz&quot; | tar -xJv</span>
-<span class="w">    </span><span class="no">sudo mv &quot;shellcheck-${scversion}/shellcheck&quot; /usr/bin/</span>
-<span class="w">    </span><span class="no">rm -r &quot;shellcheck-${scversion}&quot;</span>
+<span class="w">    </span><span class="no">echo "This checks for formatting and common bash errors. See wiki for error details and ignore options: https://github.com/koalaman/shellcheck/wiki/SC1000"</span>
+<span class="w">    </span><span class="no">export scversion="stable"</span>
+<span class="w">    </span><span class="no">wget -qO- "https://github.com/koalaman/shellcheck/releases/download/${scversion?}/shellcheck-${scversion?}.linux.x86_64.tar.xz" | tar -xJv</span>
+<span class="w">    </span><span class="no">sudo mv "shellcheck-${scversion}/shellcheck" /usr/bin/</span>
+<span class="w">    </span><span class="no">rm -r "shellcheck-${scversion}"</span>
 <span class="w">    </span><span class="no">shellcheck ./scripts/*.sh</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Validate</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">Shellcheck&quot;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Validate</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">Shellcheck"</span>
 </code></pre></div>
 <p>Also, your shell scripts can be formatted in your build pipeline by using the <code>shfmt</code> tool. To integrate <code>shfmt</code> in your build pipeline do the following:</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">bash</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">echo &quot;This step does auto formatting of shell scripts&quot;</span>
+<span class="w">    </span><span class="no">echo "This step does auto formatting of shell scripts"</span>
 <span class="w">    </span><span class="no">shfmt -l -w ./scripts/*.sh</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Format</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">shfmt&quot;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Format</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">shfmt"</span>
 </code></pre></div>
 <p>Unit testing using <a href="https://github.com/kward/shunit2">shunit2</a> can also be added to the build pipeline, using the following block:</p>
 <div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">bash</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">echo &quot;This step unit tests shell scripts by using shunit2&quot;</span>
+<span class="w">    </span><span class="no">echo "This step unit tests shell scripts by using shunit2"</span>
 <span class="w">    </span><span class="no">./shunit2</span>
-<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Format</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">shfmt&quot;</span>
+<span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">"Format</span><span class="nv"> </span><span class="s">Scripts:</span><span class="nv"> </span><span class="s">shfmt"</span>
 </code></pre></div>
 <h2 id="pre-commit-hooks">Pre-Commit Hooks</h2>
 <p>All developers should run shellcheck and shfmt as pre-commit hooks.</p>
@@ -6847,13 +6847,13 @@ Alternatively you can run <code>brew install pre-commit</code> if you are using 
 <p>Run <code>$ pre-commit install</code> to set up the git hook scripts</p>
 <h2 id="dependencies">Dependencies</h2>
 <p>Bash scripts are often used to 'glue together' other systems and tools. As such, Bash scripts can often have numerous and/or complicated dependencies. Consider using Docker containers to ensure that scripts are executed in a portable and reproducible environment that is guaranteed to contain all the correct dependencies. To ensure that dockerized scripts are nevertheless easy to execute, consider making the use of Docker transparent to the script's caller by wrapping the script in a 'bootstrap' which checks whether the script is running in Docker and re-executes itself in Docker if it's not the case. This provides the best of both worlds: easy script execution and consistent environments.</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">DOCKER</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">DOCKER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"true"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">  </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>my_script<span class="w"> </span>-f<span class="w"> </span>my_script.Dockerfile<span class="w"> </span>.<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
-<span class="w">  </span>docker<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span><span class="nv">DOCKER</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>my_script<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$@</span><span class="s2">&quot;</span>
+<span class="w">  </span>docker<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span><span class="nv">DOCKER</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>my_script<span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="nv">$?</span>
 <span class="k">fi</span>
 
-<span class="c1"># ... implementation of my_script here can assume that all of its dependencies exist since it&#39;s always running in Docker ...</span>
+<span class="c1"># ... implementation of my_script here can assume that all of its dependencies exist since it's always running in Docker ...</span>
 </code></pre></div>
 <h2 id="code-review-checklist">Code Review Checklist</h2>
 <p>In addition to the <a href="../../process-guidance/reviewer-guidance/">Code Review Checklist</a> you should also look for these bash specific code review items</p>

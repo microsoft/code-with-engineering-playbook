@@ -6631,7 +6631,7 @@
 <li>resource group: rg-dev-network</li>
 </ul>
 <p>Then at some point, you need to inject these values into the Kubernetes module, to get a reference to it through a data source, for example:</p>
-<div class="highlight"><pre><span></span><code><span class="kr">data</span><span class="w"> </span><span class="nc">&quot;azurem_virtual_network&quot;</span><span class="w"> </span><span class="nv">&quot;vnet&quot;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kr">data</span><span class="w"> </span><span class="nc">"azurem_virtual_network"</span><span class="w"> </span><span class="nv">"vnet"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="nv">var.vnet_name</span>
 <span class="w">    </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.vnet_rg_name</span>
 <span class="p">}</span>
@@ -6657,93 +6657,93 @@
 │<span class="w">   </span>└──<span class="w"> </span>variables.tf
 </code></pre></div>
 <p><em>variables.tf:</em></p>
-<div class="highlight"><pre><span></span><code><span class="kr">variable</span><span class="w"> </span><span class="nv">&quot;environment_name&quot;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kr">variable</span><span class="w"> </span><span class="nv">"environment_name"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-<span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;The name of the environment.&quot;</span>
+<span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The name of the environment."</span>
 <span class="p">}</span>
 
-<span class="kr">variable</span><span class="w"> </span><span class="nv">&quot;location&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="kr">variable</span><span class="w"> </span><span class="nv">"location"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
-<span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;The Azure region where the resources will be created. Default is westeurope.&quot;</span>
-<span class="w">  </span><span class="na">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;westeurope&quot;</span>
+<span class="w">  </span><span class="na">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The Azure region where the resources will be created. Default is westeurope."</span>
+<span class="w">  </span><span class="na">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"westeurope"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><em>output.tf:</em></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Shared variables</span>
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;location&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"location"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.location</span>
 <span class="p">}</span>
 
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;subscription&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"subscription"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.subscription</span>
 <span class="p">}</span>
 
 <span class="c1"># Virtual Network Naming</span>
 
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;vnet_rg_name&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rg-network-${var.environment_name}&quot;</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"vnet_rg_name"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-network-${var.environment_name}"</span>
 <span class="p">}</span>
 
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;vnet_name&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vnet-${var.environment_name}&quot;</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"vnet_name"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vnet-${var.environment_name}"</span>
 <span class="p">}</span>
 
 <span class="c1"># AKS Naming</span>
 
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;aks_rg_name&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rg-aks-${var.environment_name}&quot;</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"aks_rg_name"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-aks-${var.environment_name}"</span>
 <span class="p">}</span>
 
-<span class="kr">output</span><span class="w"> </span><span class="nv">&quot;aks_name&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;aks-${var.environment_name}&quot;</span>
+<span class="kr">output</span><span class="w"> </span><span class="nv">"aks_name"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"aks-${var.environment_name}"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Now, if you execute the Terraform apply for the common module, you get all the shared/common variables in outputs:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>terraform<span class="w"> </span>plan<span class="w"> </span>-var<span class="w"> </span><span class="nv">environment_name</span><span class="o">=</span><span class="s2">&quot;dev&quot;</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">subscription</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>terraform<span class="w"> </span>plan<span class="w"> </span>-var<span class="w"> </span><span class="nv">environment_name</span><span class="o">=</span><span class="s2">"dev"</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">subscription</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="s2">"</span>
 
 Changes<span class="w"> </span>to<span class="w"> </span>Outputs:
-<span class="w">  </span>+<span class="w"> </span><span class="nv">aks_name</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;aks-dev&quot;</span>
-<span class="w">  </span>+<span class="w"> </span><span class="nv">aks_rg_name</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rg-aks-dev&quot;</span>
-<span class="w">  </span>+<span class="w"> </span><span class="nv">location</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;westeurope&quot;</span>
-<span class="w">  </span>+<span class="w"> </span><span class="nv">subscription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;01010101-1010-0101-1010-010101010101&quot;</span>
-<span class="w">  </span>+<span class="w"> </span><span class="nv">vnet_name</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vnet-dev&quot;</span>
-<span class="w">  </span>+<span class="w"> </span><span class="nv">vnet_rg_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rg-network-dev&quot;</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">aks_name</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"aks-dev"</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">aks_rg_name</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-aks-dev"</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">location</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"westeurope"</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">subscription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"01010101-1010-0101-1010-010101010101"</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">vnet_name</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">"vnet-dev"</span>
+<span class="w">  </span>+<span class="w"> </span><span class="nv">vnet_rg_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-network-dev"</span>
 
 You<span class="w"> </span>can<span class="w"> </span>apply<span class="w"> </span>this<span class="w"> </span>plan<span class="w"> </span>to<span class="w"> </span>save<span class="w"> </span>these<span class="w"> </span>new<span class="w"> </span>output<span class="w"> </span>values<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>Terraform<span class="w"> </span>state,<span class="w"> </span>without<span class="w"> </span>changing<span class="w"> </span>any<span class="w"> </span>real<span class="w"> </span>infrastructure.
 </code></pre></div>
 <h3 id="use-the-common-terraform-module">Use the Common Terraform Module</h3>
 <p>Using the common Terraform module in any other module is super easy. For example, this is what you can do in the Azure Kubernetes module <code>main.tf</code> file:</p>
-<div class="highlight"><pre><span></span><code><span class="kr">module</span><span class="w"> </span><span class="nv">&quot;common&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;../common&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kr">module</span><span class="w"> </span><span class="nv">"common"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"../common"</span>
 <span class="w">  </span><span class="na">environment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.environment_name</span>
 <span class="w">  </span><span class="na">subscription</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.subscription</span>
 <span class="p">}</span>
 
-<span class="kr">data</span><span class="w"> </span><span class="nc">&quot;azurerm_subnet&quot;</span><span class="w"> </span><span class="nv">&quot;aks_subnet&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AksSubnet&quot;</span>
+<span class="kr">data</span><span class="w"> </span><span class="nc">"azurerm_subnet"</span><span class="w"> </span><span class="nv">"aks_subnet"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">"AksSubnet"</span>
 <span class="w">  </span><span class="na">virtual_network_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.vnet_name</span>
 <span class="w">  </span><span class="na">resource_group_name</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.vnet_rg_name</span>
 <span class="p">}</span>
 
-<span class="kr">resource</span><span class="w"> </span><span class="nc">&quot;azurerm_kubernetes_cluster&quot;</span><span class="w"> </span><span class="nv">&quot;aks&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_kubernetes_cluster"</span><span class="w"> </span><span class="nv">"aks"</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.aks_name</span>
 <span class="w">  </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.aks_rg_name</span>
 <span class="w">  </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.location</span>
 <span class="w">  </span><span class="na">dns_prefix</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.aks_name</span>
 
 <span class="w">  </span><span class="nb">identity</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SystemAssigned&quot;</span>
+<span class="w">    </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SystemAssigned"</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="nb">default_node_pool</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="na">name</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;default&quot;</span>
-<span class="w">    </span><span class="na">vm_size</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Standard_DS2_v2&quot;</span>
+<span class="w">    </span><span class="na">name</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span>
+<span class="w">    </span><span class="na">vm_size</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s2">"Standard_DS2_v2"</span>
 <span class="w">    </span><span class="na">vnet_subnet_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">data.azurerm_subnet.aks_subnet.id</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Then, you can execute the <code>terraform plan</code> and <code>terraform apply</code> commands to deploy!</p>
-<div class="highlight"><pre><span></span><code>terraform<span class="w"> </span>plan<span class="w"> </span>-var<span class="w"> </span><span class="nv">environment_name</span><span class="o">=</span><span class="s2">&quot;dev&quot;</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">subscription</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code>terraform<span class="w"> </span>plan<span class="w"> </span>-var<span class="w"> </span><span class="nv">environment_name</span><span class="o">=</span><span class="s2">"dev"</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">subscription</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="s2">"</span>
 data.azurerm_subnet.aks_subnet:<span class="w"> </span>Reading...
 data.azurerm_subnet.aks_subnet:<span class="w"> </span>Read<span class="w"> </span><span class="nb">complete</span><span class="w"> </span>after<span class="w"> </span>1s<span class="w"> </span><span class="o">[</span><span class="nv">id</span><span class="o">=</span>/subscriptions/01010101-1010-0101-1010-010101010101/resourceGroups/rg-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-dev/subnets/AksSubnet<span class="o">]</span>
 
@@ -6753,8 +6753,8 @@ Terraform<span class="w"> </span>used<span class="w"> </span>the<span class="w">
 Terraform<span class="w"> </span>will<span class="w"> </span>perform<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>actions:
 
 <span class="w">  </span><span class="c1"># azurerm_kubernetes_cluster.aks will be created</span>
-<span class="w">  </span>+<span class="w"> </span>resource<span class="w"> </span><span class="s2">&quot;azurerm_kubernetes_cluster&quot;</span><span class="w"> </span><span class="s2">&quot;aks&quot;</span><span class="w"> </span><span class="o">{</span>
-<span class="w">      </span>+<span class="w"> </span><span class="nv">dns_prefix</span><span class="w">                          </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;aks-dev&quot;</span>
+<span class="w">  </span>+<span class="w"> </span>resource<span class="w"> </span><span class="s2">"azurerm_kubernetes_cluster"</span><span class="w"> </span><span class="s2">"aks"</span><span class="w"> </span><span class="o">{</span>
+<span class="w">      </span>+<span class="w"> </span><span class="nv">dns_prefix</span><span class="w">                          </span><span class="o">=</span><span class="w"> </span><span class="s2">"aks-dev"</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">fqdn</span><span class="w">                                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">id</span><span class="w">                                  </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">kube_admin_config</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
@@ -6762,8 +6762,8 @@ Terraform<span class="w"> </span>will<span class="w"> </span>perform<span class=
 <span class="w">      </span>+<span class="w"> </span><span class="nv">kube_config</span><span class="w">                         </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">kube_config_raw</span><span class="w">                     </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>sensitive<span class="w"> </span>value<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">kubernetes_version</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
-<span class="w">      </span>+<span class="w"> </span><span class="nv">location</span><span class="w">                            </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;westeurope&quot;</span>
-<span class="w">      </span>+<span class="w"> </span><span class="nv">name</span><span class="w">                                </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;aks-dev&quot;</span>
+<span class="w">      </span>+<span class="w"> </span><span class="nv">location</span><span class="w">                            </span><span class="o">=</span><span class="w"> </span><span class="s2">"westeurope"</span>
+<span class="w">      </span>+<span class="w"> </span><span class="nv">name</span><span class="w">                                </span><span class="o">=</span><span class="w"> </span><span class="s2">"aks-dev"</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">node_resource_group</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">portal_fqdn</span><span class="w">                         </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">private_cluster_enabled</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
@@ -6772,31 +6772,31 @@ Terraform<span class="w"> </span>will<span class="w"> </span>perform<span class=
 <span class="w">      </span>+<span class="w"> </span><span class="nv">private_fqdn</span><span class="w">                        </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">private_link_enabled</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">      </span>+<span class="w"> </span><span class="nv">public_network_access_enabled</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span>
-<span class="w">      </span>+<span class="w"> </span><span class="nv">resource_group_name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rg-aks-dev&quot;</span>
-<span class="w">      </span>+<span class="w"> </span><span class="nv">sku_tier</span><span class="w">                            </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Free&quot;</span>
+<span class="w">      </span>+<span class="w"> </span><span class="nv">resource_group_name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-aks-dev"</span>
+<span class="w">      </span>+<span class="w"> </span><span class="nv">sku_tier</span><span class="w">                            </span><span class="o">=</span><span class="w"> </span><span class="s2">"Free"</span>
 
 <span class="w">      </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>truncated
 
 <span class="w">      </span>+<span class="w"> </span>default_node_pool<span class="w"> </span><span class="o">{</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">kubelet_disk_type</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">max_pods</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nv">name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;default&quot;</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nv">name</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">node_count</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">node_labels</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">orchestrator_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">os_disk_size_gb</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nv">os_disk_type</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Managed&quot;</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nv">os_disk_type</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s2">"Managed"</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">os_sku</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nb">type</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;VirtualMachineScaleSets&quot;</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nb">type</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="s2">"VirtualMachineScaleSets"</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">ultra_ssd_enabled</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nv">vm_size</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Standard_DS2_v2&quot;</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nv">vnet_subnet_id</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/subscriptions/01010101-1010-0101-1010-010101010101/resourceGroups/rg-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-dev/subnets/AksSubnet&quot;</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nv">vm_size</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s2">"Standard_DS2_v2"</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nv">vnet_subnet_id</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s2">"/subscriptions/01010101-1010-0101-1010-010101010101/resourceGroups/rg-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-dev/subnets/AksSubnet"</span>
 <span class="w">        </span><span class="o">}</span>
 
 <span class="w">      </span>+<span class="w"> </span>identity<span class="w"> </span><span class="o">{</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">principal_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
 <span class="w">          </span>+<span class="w"> </span><span class="nv">tenant_id</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>known<span class="w"> </span>after<span class="w"> </span>apply<span class="o">)</span>
-<span class="w">          </span>+<span class="w"> </span><span class="nb">type</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SystemAssigned&quot;</span>
+<span class="w">          </span>+<span class="w"> </span><span class="nb">type</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s2">"SystemAssigned"</span>
 <span class="w">        </span><span class="o">}</span>
 
 <span class="w">      </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>truncated
@@ -6807,20 +6807,20 @@ Plan:<span class="w"> </span><span class="m">1</span><span class="w"> </span>to<
 <blockquote>
 <p><strong>Note:</strong> the usage of a common module is also valid if you decide to deploy all your modules in the same operation from a main Terraform configuration file, like:</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><span class="kr">module</span><span class="w"> </span><span class="nv">&quot;common&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;./common&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kr">module</span><span class="w"> </span><span class="nv">"common"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"./common"</span>
 <span class="w">  </span><span class="na">environment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.environment_name</span>
 <span class="w">  </span><span class="na">subscription</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">var.subscription</span>
 <span class="p">}</span>
 
-<span class="kr">module</span><span class="w"> </span><span class="nv">&quot;network&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;./network&quot;</span>
+<span class="kr">module</span><span class="w"> </span><span class="nv">"network"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"./network"</span>
 <span class="w">  </span><span class="na">vnet_name</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.vnet_name</span>
 <span class="w">  </span><span class="na">vnet_rg_name</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.vnet_rg_name</span>
 <span class="p">}</span>
 
-<span class="kr">module</span><span class="w"> </span><span class="nv">&quot;kubernetes&quot;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;./kubernetes&quot;</span>
+<span class="kr">module</span><span class="w"> </span><span class="nv">"kubernetes"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">source</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s2">"./kubernetes"</span>
 <span class="w">  </span><span class="na">aks_name</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.aks_name</span>
 <span class="w">  </span><span class="na">aks_rg</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="nv">module.common.aks_rg_name</span>
 <span class="p">}</span>

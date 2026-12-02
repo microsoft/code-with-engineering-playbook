@@ -6619,14 +6619,14 @@
 <p>In order now to inject the <code>.env</code> file into the container, you can update the file <code>devcontainer.json</code> with the following:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="nt">&quot;runArgs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;--env-file&quot;</span><span class="p">,</span><span class="s2">&quot;config/.env&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"runArgs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--env-file"</span><span class="p">,</span><span class="s2">"config/.env"</span><span class="p">],</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>As soon as the Dev Container is started, these environment variables are sent to the container.</p>
 <p>Another approach would be to use Docker Compose, a little bit more complex, and probably <em>too much</em> for just environment variables. Using Docker Compose can unlock other settings such as custom dns, ports forwarding or multiple containers.</p>
 <p>To achieve this, you need to add a file <code>.devcontainer/docker-compose.yml</code> with the following:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span>
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">my-workspace</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">env_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../config/.env</span>
@@ -6637,9 +6637,9 @@
 </code></pre></div>
 <p>To use the <code>docker-compose.yml</code> file instead of <code>Dockerfile</code>, we need to adjust <code>devcontainer.json</code> with:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My Application&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;dockerComposeFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;docker-compose.yml&quot;</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;service&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-workspace&quot;</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Application"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"dockerComposeFile"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"docker-compose.yml"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-workspace"</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6670,10 +6670,10 @@
 <p>The file <code>.markdownlint.json</code> contains the rules you want to validate in your markdown files (please refer to the <a href="https://github.com/DavidAnson/markdownlint">markdownlint site</a> for details).</p>
 <p>And finally, the script <code>scripts/check-markdown.sh</code> contains the following code to execute <code>markdownlint</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get the repository root</span>
-<span class="nv">repoRoot</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">)</span><span class="s2">/..&quot;</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="nv">repoRoot</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>dirname<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="k">)</span><span class="s2">/.."</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 
 <span class="c1"># Execute markdownlint for the entire solution</span>
-markdownlint<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">repoRoot</span><span class="si">}</span><span class="s2">&quot;</span>/.markdownlint.json
+markdownlint<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">repoRoot</span><span class="si">}</span><span class="s2">"</span>/.markdownlint.json
 </code></pre></div>
 <p>When the Dev Container is loaded, any developer can now run this script in their terminal:</p>
 <div class="highlight"><pre><span></span><code>/&gt;<span class="w"> </span>./scripts/check-markdown.sh
@@ -6687,7 +6687,7 @@ However, the latest Mac architecture (Apple M1/Silicon) being ARM64, means that 
 <p>To achieve this you need to check the architecture of the host building the Dev Container, either in the Dockerfile, or by calling an external bash script to install remaining tools not having a universal version.</p>
 <p>Here is a snippet to call from the Dockerfile:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># If Intel based, then use the deb file</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="sb">`</span>dpkg<span class="w"> </span>--print-architecture<span class="sb">`</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;amd64&quot;</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="sb">`</span>dpkg<span class="w"> </span>--print-architecture<span class="sb">`</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"amd64"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span>sudo<span class="w"> </span>curl<span class="w"> </span>-sL<span class="w"> </span>https://aka.ms/InstallAzureCLIDeb<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>bash<span class="p">;</span>
 <span class="k">else</span>
 <span class="c1"># arm based, install pip (and gcc) then azure-cli</span>
@@ -6704,7 +6704,7 @@ However, the latest Mac architecture (Apple M1/Silicon) being ARM64, means that 
 </ul>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="nt">&quot;mounts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"mounts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind"</span><span class="p">],</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6712,7 +6712,7 @@ However, the latest Mac architecture (Apple M1/Silicon) being ARM64, means that 
 <ul>
 <li>Using Docker Compose:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span>
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">my-worspace</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">env_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../configs/.env</span>
@@ -6720,7 +6720,7 @@ However, the latest Mac architecture (Apple M1/Silicon) being ARM64, means that 
 <span class="w">      </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
 <span class="w">      </span><span class="nt">dockerfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dockerfile</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;~/.ssh:/home/alex/.ssh&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"~/.ssh:/home/alex/.ssh"</span>
 <span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sleep infinity</span>
 </code></pre></div>
 <p>Please note that using Docker Compose requires to edit the <code>devcontainer.json</code> file as we have seen above.</p>
@@ -6739,11 +6739,11 @@ However, the latest Mac architecture (Apple M1/Silicon) being ARM64, means that 
 </code></pre></div>
 <p>The folder <code>me</code> is untracked in the repository, leaving developers the flexibility to add personal resources. One of these resources can be a <code>.bashrc</code> extension containing customization. For instance:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Sample alias</span>
-<span class="nb">alias</span><span class="w"> </span><span class="nv">gaa</span><span class="o">=</span><span class="s2">&quot;git add --all&quot;</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">gaa</span><span class="o">=</span><span class="s2">"git add --all"</span>
 </code></pre></div>
 <p>We can now adapt our <code>Dockerfile</code> to load these changes when the Docker image is built (and of course, do nothing if there is no file):</p>
 <div class="highlight"><pre><span></span><code>...
-<span class="k">RUN</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;[ -f PATH_TO_WORKSPACE/me/bashrc_extension ] &amp;&amp; . PATH_TO_WORKSPACE/me/bashrc_extension&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="p">;</span>
+<span class="k">RUN</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"[ -f PATH_TO_WORKSPACE/me/bashrc_extension ] &amp;&amp; . PATH_TO_WORKSPACE/me/bashrc_extension"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="p">;</span>
 ...
 </code></pre></div>
 

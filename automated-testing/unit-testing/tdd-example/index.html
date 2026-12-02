@@ -6494,7 +6494,7 @@ checks that the function returns false if the password is less than size 8:</p>
 <span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ValidatePassword_SmallSize_ReturnsFalse</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MyClass</span><span class="p">();</span>
-<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">False</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">False</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">"abc"</span><span class="p">));</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>This test will pass as it still only throws an <code>ArgumentNullException</code>, but again, that is an expected failure. Fixing
@@ -6521,7 +6521,7 @@ full well that we will be adding logic later that will expand on this.</p>
 <span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ValidatePassword_RightSize_ReturnsTrue</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MyClass</span><span class="p">();</span>
-<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">True</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">&quot;abcdefgh1&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">True</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">"abcdefgh1"</span><span class="p">));</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Again, this test will fail at the start. One thing to note here if that its important that we try and make our tests
@@ -6572,7 +6572,7 @@ that the function returns <code>false</code> if we do not pass in a number:</p>
 <span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ValidatePassword_ValidLength_ReturnsFalse</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MyClass</span><span class="p">();</span>
-<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">False</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">&quot;abcdefghij&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Assert</span><span class="p">.</span><span class="n">False</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">ValidatePassword</span><span class="p">(</span><span class="s">"abcdefghij"</span><span class="p">));</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Of course the test fails as it is only checking length requirements. Let's fix the method to check for numbers:</p>

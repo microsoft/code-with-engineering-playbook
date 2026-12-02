@@ -6702,7 +6702,7 @@
 <p>In the generated website from the QuickStart folder you'll see that the hierarchies of documentation and references is combined in the left table of contents. This is achieved by the definition and use of <strong>x-cross\toc.yml</strong>. If you don't want the hierarchies combined, just remove the  folder and file from your environment and (re)generate the website.</p>
 <p>A <code>.markdownlint.json</code> is included with the contents below. The <a href="https://github.com/markdownlint/markdownlint/blob/master/docs/RULES.md#md013---line-length">MD013 setting</a> is set to false to prevent checking for maximum line length. You can modify this file to your likings to include or exclude certain tests.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;MD013&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="nt">"MD013"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The contents of the <strong>.pipelines</strong> and <strong>infrastructure</strong> folders are explained in the recipe <a href="../deploy-docfx-azure-website/">Deploy the DocFx Documentation website to an Azure Website automatically</a>.</p>
@@ -6710,7 +6710,7 @@
 <p>DocFx can generate reference documentation from code, where C# and Typescript are supported best at the moment. In the QuickStart folder we only used C# projects. For DocFx to generate quality reference documentation, quality triple slash-comments are required. See <a href="https://dotnet.github.io/docfx/spec/triple_slash_comments_spec.html">Triple-slash (///) Code Comments Support</a>. To enforce this, it's a good idea to enforce the use of <a href="https://github.com/DotNetAnalyzers/StyleCopAnalyzers">StyleCop</a>. There are a few steps that will give you an easy start with this.</p>
 <p>First, you can use the <strong>Directory.Build.props</strong> file in the <strong>/src</strong> folder in combination with the files in the <strong>build/dotnet</strong> folder. By having this, you enforce StyleCop in all Visual Studio project files in it's sub folders with a configuration of which rules should be used or ignored. You can tailor this to your needs of course. For more information, see <a href="https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2019">Customize your build</a> and <a href="https://learn.microsoft.com/en-us/visualstudio/code-quality/using-rule-sets-to-group-code-analysis-rules?view=vs-2019">Use rule sets to group code analysis rules</a>.</p>
 <p>To make sure developers are forced to add the triple-slash comments by throwing compiler errors and to have the proper settings for the generation of documentation XML-files, add the <strong>TreatWarningsAsErrors</strong> and <strong>GenerateDocumentationFile</strong> settings to every <em>.csproj</em> file. You can add that in the first <em>PropertyGroup</em> settings like this:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&lt;Project</span><span class="w"> </span><span class="na">Sdk=</span><span class="s">&quot;Microsoft.NET.Sdk&quot;</span><span class="nt">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;Project</span><span class="w"> </span><span class="na">Sdk=</span><span class="s">"Microsoft.NET.Sdk"</span><span class="nt">&gt;</span>
 
 <span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span>
 <span class="w">      </span>...
@@ -6738,38 +6738,38 @@ choco<span class="w"> </span>install<span class="w"> </span>markdownlint-cli
 </blockquote>
 <p>Below is a good configuration to start with, where documentation is in the <strong>/docs</strong> folder and the sources are in the <strong>/src</strong> folder:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;metadata&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;src&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">              </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;src/**.csproj&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">              </span><span class="nt">&quot;exclude&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;_site/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/bin/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/obj/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/[Tt]ests/**&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">              </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"src/**.csproj"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">              </span><span class="nt">"exclude"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"_site/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/bin/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/obj/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/[Tt]ests/**"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">          </span><span class="p">],</span>
-<span class="w">          </span><span class="nt">&quot;dest&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reference&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;disableGitFeatures&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">          </span><span class="nt">"dest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reference"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"disableGitFeatures"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">       </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;build&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;reference/**&quot;</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"reference/**"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;**.md&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/toc.yml&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;exclude&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;_site/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/bin/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/obj/**&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;**/[Tt]ests/**&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">                </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"**.md"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/toc.yml"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"exclude"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"_site/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/bin/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/obj/**"</span><span class="p">,</span><span class="w"> </span><span class="s2">"**/[Tt]ests/**"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;docs/.attachments/**&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;web.config&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"docs/.attachments/**"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"web.config"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;templates/cse&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;globalMetadata&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;_appTitle&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CSE Documentation&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;_enableSearch&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="nt">"template"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"templates/cse"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"globalMetadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"_appTitle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CSE Documentation"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"_enableSearch"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;markdownEngineName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;markdig&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;dest&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;_site&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;xrefService&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;https://xref.learn.microsoft.com/query?uid={uid}&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="nt">"markdownEngineName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"markdig"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_site"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"xrefService"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://xref.learn.microsoft.com/query?uid={uid}"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>

@@ -6691,21 +6691,21 @@
 <span class="cm">based on provided credentials.*/</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">oauth2Request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">POST</span><span class="w"> </span><span class="p">{...};</span>
 <span class="kd">var</span><span class="w"> </span><span class="nx">getToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;ACCESS_TOKEN_EXPIRY&#39;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">()).</span><span class="nx">getTime</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Token is expired&#39;</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'ACCESS_TOKEN_EXPIRY'</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">()).</span><span class="nx">getTime</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Token is expired'</span><span class="p">)</span>
 <span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">getToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Token and expiry date are all good&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Token and expiry date are all good'</span><span class="p">);</span>
 <span class="p">}</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">getToken</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">pm</span><span class="p">.</span><span class="nx">sendRequest</span><span class="p">(</span><span class="nx">oauth2Request</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Save the token&#39;</span><span class="p">)</span>
+<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Save the token'</span><span class="p">)</span>
 <span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="nx">responseJson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-<span class="w">            </span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">&#39;token&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">responseJson</span><span class="p">.</span><span class="nx">access_token</span><span class="p">)</span>
-<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Save the expiry date&#39;</span><span class="p">)</span>
+<span class="w">            </span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'token'</span><span class="p">,</span><span class="w"> </span><span class="nx">responseJson</span><span class="p">.</span><span class="nx">access_token</span><span class="p">)</span>
+<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Save the expiry date'</span><span class="p">)</span>
 <span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="nx">expiryDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">();</span>
 <span class="w">            </span><span class="nx">expiryDate</span><span class="p">.</span><span class="nx">setSeconds</span><span class="p">(</span><span class="nx">expiryDate</span><span class="p">.</span><span class="nx">getSeconds</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">responseJson</span><span class="p">.</span><span class="nx">expires_in</span><span class="p">);</span>
-<span class="w">            </span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">&#39;ACCESS_TOKEN_EXPIRY&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">expiryDate</span><span class="p">.</span><span class="nx">getTime</span><span class="p">());</span>
+<span class="w">            </span><span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'ACCESS_TOKEN_EXPIRY'</span><span class="p">,</span><span class="w"> </span><span class="nx">expiryDate</span><span class="p">.</span><span class="nx">getTime</span><span class="p">());</span>
 <span class="w">    </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6749,9 +6749,9 @@
 <span class="c"># validate login</span>
 <span class="n">az</span> <span class="n">account</span> <span class="n">show</span>
 <span class="c"># validate access to Key Vault</span>
-<span class="n">az</span> <span class="n">keyvault</span> <span class="n">secret</span> <span class="n">list</span> <span class="p">-</span><span class="n">-vault-name</span> <span class="s2">&quot;$KeyvaultName&quot;</span>
+<span class="n">az</span> <span class="n">keyvault</span> <span class="n">secret</span> <span class="n">list</span> <span class="p">-</span><span class="n">-vault-name</span> <span class="s2">"$KeyvaultName"</span>
 <span class="c"># validate access to App Configuration</span>
-<span class="n">az</span> <span class="n">appconfig</span> <span class="n">kv</span> <span class="n">list</span> <span class="p">-</span><span class="n">-name</span> <span class="s2">&quot;$AppConfigName&quot;</span>
+<span class="n">az</span> <span class="n">appconfig</span> <span class="n">kv</span> <span class="n">list</span> <span class="p">-</span><span class="n">-name</span> <span class="s2">"$AppConfigName"</span>
 </code></pre></div>
 </li>
 <li>
@@ -6839,9 +6839,9 @@
 <p>Create a yaml file and define a step that will run your test script. (ex. A yaml file targeting Azure Devops that runs a Powershell script.)</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Please treat this as pseudocode, and adjust as necessary.</span>
 <span class="c1">############################################################</span>
-<span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Run</span><span class="nv"> </span><span class="s">Postman</span><span class="nv"> </span><span class="s">E2E</span><span class="nv"> </span><span class="s">tests&#39;</span>
+<span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s">'Run</span><span class="nv"> </span><span class="s">Postman</span><span class="nv"> </span><span class="s">E2E</span><span class="nv"> </span><span class="s">tests'</span>
 <span class="nt">inputs</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;filePath&#39;</span>
+<span class="w">    </span><span class="nt">targetType</span><span class="p">:</span><span class="w"> </span><span class="s">'filePath'</span>
 <span class="w">    </span><span class="nt">filePath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RunPostmanE2eTests.ps1</span>
 <span class="nt">env</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">APP_ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(environment.appId)</span><span class="w"> </span><span class="c1"># credentials for az cli</span>
